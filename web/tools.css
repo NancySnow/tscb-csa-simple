@@ -1,0 +1,294 @@
+.mcp-card { border:2px solid var(--line); border-radius:16px 16px 16px 5px; background:var(--white); padding:14px 16px; }
+.mcp-card .message-label { display:flex; flex-wrap:wrap; align-items:center; gap:6px; }
+.mcp-tag { display:inline-flex; align-items:center; height:20px; padding:0 8px; border:1.5px solid var(--line); border-radius:999px; background:var(--lavender); font-size:11px; font-weight:850; letter-spacing:0; }
+.mcp-tag.demo { background:var(--orange); }
+/* 开发中：接口还没上线。既不是示例数据、也不是失败，所以用中性蓝，不和「示例数据」抢同一个颜色。 */
+.mcp-tag.dev { background:var(--blue); }
+.mcp-dev { border-style:dashed; }
+.mcp-dev-msg { margin:10px 0 0; font-size:13.5px; line-height:1.7; }
+.mcp-dev-msg b { font-weight:900; }
+.mcp-purpose { margin-top:8px; font-size:13px; color:var(--ink); }
+.mcp-params { display:grid; gap:10px; margin:12px 0 4px; }
+.mcp-params-empty { margin:10px 0 0; font-size:13px; color:var(--muted); }
+.mcp-param { display:grid; gap:4px; }
+.mcp-param > span { font-size:12px; font-weight:850; color:var(--muted); display:flex; align-items:center; gap:6px; }
+.mcp-param > span b { color:var(--hint-text); }
+.mcp-param > span em { font-style:normal; padding:0 6px; border-radius:999px; background:var(--coral); color:var(--ink); font-size:10px; font-weight:900; }
+.mcp-param input, .mcp-param select { min-height:36px; padding:6px 10px; border:1.5px solid var(--line); border-radius:9px; background:var(--white); font-size:13px; }
+.mcp-param.is-missing input, .mcp-param.is-missing select { background:rgba(239,184,171,.28); }
+.mcp-facts { display:grid; gap:6px; margin:12px 0 0; padding:10px 12px; border:1.5px dashed rgba(38,39,36,.4); border-radius:12px; background:rgba(207,229,244,.28); }
+.mcp-facts > div { display:grid; grid-template-columns:64px 1fr; gap:8px; }
+.mcp-facts dt { font-size:12px; font-weight:900; color:var(--muted); }
+.mcp-facts dd { margin:0; font-size:13px; line-height:1.6; }
+.mcp-hint { margin-top:10px; font-size:12px; color:var(--muted); line-height:1.6; }
+.mcp-actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+.mcp-actions button { min-height:44px; padding:8px 16px; border:2px solid var(--line); border-radius:12px 11px 13px 10px; font-size:13px; font-weight:850; }
+/* 接口回答：文件卡（点一下直接下载） */
+.tms-file { display:flex; flex-direction:column; gap:2px; margin:8px 0 0; padding:10px 12px; border:2px solid var(--line); border-radius:11px; background:var(--white); text-decoration:none; color:inherit; }
+.tms-file:hover { background:rgba(217,234,212,.5); }
+.tms-file-name { font-weight:850; font-size:13.5px; }
+.tms-file-size { font-size:12px; color:var(--muted); }
+.mcp-allow { background:var(--green); box-shadow:2px 3px 0 var(--line); }
+.mcp-deny { background:var(--white); }
+.mcp-quiet { background:var(--white); }
+.mcp-actions button:disabled { opacity:.55; cursor:not-allowed; box-shadow:none; }
+.mcp-card[data-mcp-card] .mcp-allow { min-width:112px; }
+
+/* 写操作：客户确认 */
+.mcp-confirm { margin-top:12px; padding:10px 12px; border:2px solid var(--line); border-radius:12px; background:rgba(245,221,189,.4); }
+.mcp-confirm > strong { display:block; font-size:13px; }
+.mcp-confirm > p { margin-top:6px; font-size:13px; line-height:1.65; }
+.mcp-confirm-box { display:flex; align-items:center; gap:8px; margin-top:8px; font-size:13px; font-weight:850; }
+.mcp-confirm-box input { width:20px; height:20px; }
+.mcp-confirm.is-warning { background:rgba(239,184,171,.5); }
+
+/* 授权抽屉：首次才出现，右侧滑出 */
+.mcp-drawer-scrim { position:fixed; inset:0; z-index:60; display:flex; justify-content:flex-end; background:rgba(32,33,31,.36); backdrop-filter:blur(2px); }
+.mcp-drawer { width:min(380px,86vw); height:100%; padding:20px 20px 28px; display:flex; flex-direction:column; gap:12px; background:var(--paper); border-left:2px solid var(--line); box-shadow:-6px 0 0 rgba(32,33,31,.12); animation:mcp-slide .18s ease-out; overflow-y:auto; }
+@keyframes mcp-slide { from { transform:translateX(16px); opacity:.6 } to { transform:none; opacity:1 } }
+@media (prefers-reduced-motion: reduce) { .mcp-drawer { animation:none; } }
+.mcp-drawer-head { display:flex; align-items:center; justify-content:space-between; }
+.mcp-drawer-head strong { font-size:16px; }
+.mcp-drawer-close { width:44px; min-height:44px; border:0; background:transparent; font-size:18px; }
+.mcp-drawer-note { font-size:12px; color:var(--muted); line-height:1.6; }
+.mcp-field { display:grid; gap:5px; }
+.mcp-field > span { font-size:12px; font-weight:850; color:var(--muted); }
+.mcp-field > span b { color:var(--hint-text); }
+.mcp-field input { min-height:44px; padding:8px 11px; border:2px solid var(--line); border-radius:11px; background:var(--white); font-size:14px; }
+.mcp-check { display:flex; align-items:center; gap:8px; font-size:13px; font-weight:850; }
+.mcp-check input { width:20px; height:20px; }
+.mcp-drawer-warn { font-size:11px; color:var(--hint-text); line-height:1.6; }
+/* 连接失败时的「问题详情」：给技术支持复制的结构化诊断，不是给客服读的散文 */
+.mcp-detail { margin-top:2px; font-size:12px; }
+.mcp-detail summary { display:flex; align-items:center; min-height:34px; cursor:pointer; font-weight:850; color:var(--ink); }
+.mcp-detail-body { margin-top:6px; padding:10px 11px; border:2px solid var(--line); border-radius:11px; background:var(--white); font-size:11px; line-height:1.65; white-space:pre-wrap; word-break:break-all; user-select:text; }
+.mcp-detail-copy { margin-top:6px; min-height:36px; padding:0 13px; border:2px solid var(--line); border-radius:10px; background:var(--white); font-size:12px; font-weight:850; }
+.mcp-connect { margin-top:auto; min-height:48px; border:2px solid var(--line); border-radius:14px 12px 15px 11px; background:var(--green); font-size:14px; font-weight:900; box-shadow:2px 3px 0 var(--line); }
+
+/* 调用中 */
+.mcp-calling .mcp-stream { margin-top:8px; font-size:13px; font-weight:850; color:var(--ink); }
+.mcp-calling .mcp-stream::before { content:"● "; color:var(--green); }
+
+/* 结果：文件卡（配色取自 colors/客服助手-配色卡.svg：white 卡底、orange 强调、lavender 次要标签） */
+.mcp-file { display:flex; align-items:center; gap:14px; margin-top:8px; padding:12px 14px; border:2px solid var(--line); border-radius:14px; background:var(--white); }
+.mcp-file-icon { flex:0 0 auto; display:grid; place-items:center; width:46px; height:46px; border:2px solid var(--line); border-radius:12px 10px 13px 9px; background:var(--orange); font-size:10px; font-weight:900; letter-spacing:.06em; }
+.mcp-file-body { flex:1 1 auto; min-width:0; }
+/* 文件名是长专有名词：禁止 break-all（会在词中间断），改用短语断行 + 孤立字保护 */
+.mcp-file-body strong { display:block; font-size:13.5px; font-weight:900; line-height:1.45; letter-spacing:.01em; overflow-wrap:normal; word-break:normal; word-break:auto-phrase; line-break:strict; text-wrap:pretty; }
+.mcp-file-body p { margin-top:3px; font-size:12px; line-height:1.5; color:var(--muted); overflow-wrap:anywhere; word-break:normal; line-break:strict; text-wrap:pretty; }
+.mcp-file-meta { color:var(--ink) !important; }
+.mcp-file-tag { display:inline-block; padding:1px 8px; border:1.5px solid var(--line); border-radius:999px; background:var(--lavender); font-size:11px; font-weight:850; }
+/* 动作列统一右对齐：不管文件名多长，下载按钮都贴在同一条竖线上 */
+.mcp-file-action { flex:0 0 auto; margin-left:auto; min-height:40px; padding:6px 18px; white-space:nowrap; word-break:keep-all; line-break:strict; background:var(--orange); font-weight:900; box-shadow:2px 2px 0 var(--line); }
+.mcp-actions .mcp-file-action { margin-left:0; }
+.mcp-file .mcp-quiet { margin-left:auto; white-space:nowrap; word-break:keep-all; min-height:40px; }
+/* 边界结论（如「客服不代下单」）：珊瑚只留给「不能做什么」这类结论 */
+.mcp-note { margin-top:10px; padding:8px 12px; border-left:4px solid var(--coral); border-radius:0 10px 10px 0; background:var(--paper); font-size:12px; line-height:1.6; color:var(--ink); overflow-wrap:anywhere; word-break:normal; line-break:strict; text-wrap:pretty; }
+/* 文件扩展名、字节数这类不可分 token */
+.nowrap { white-space:nowrap; }
+.mcp-sheets { margin-top:10px; font-size:12px; color:var(--muted); }
+.mcp-sheets summary { cursor:pointer; font-weight:850; color:var(--ink); min-height:32px; }
+.mcp-sheets ul { display:flex; flex-wrap:wrap; gap:6px; margin:8px 0 0; padding:0; list-style:none; }
+.mcp-sheets li { padding:2px 8px; border:1.5px solid var(--line); border-radius:999px; background:var(--white); font-size:11px; }
+.mcp-next-step { margin-top:14px; padding:12px; border:2px solid var(--line); border-radius:14px; background:rgba(245,221,189,.42); }
+.mcp-next-step strong { display:block; font-size:13px; }
+.mcp-next-step p { margin:6px 0 10px; font-size:12px; line-height:1.6; }
+.mcp-next-step button { min-height:44px; padding:8px 16px; border:2px solid var(--line); border-radius:12px; font-size:13px; font-weight:850; box-shadow:2px 3px 0 var(--line); }
+
+/* 结果：清单表 */
+.mcp-result-wide { width:100%; }
+.mcp-chips { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
+.mcp-chip { min-height:34px; padding:4px 12px; border:1.5px solid var(--line); border-radius:999px; background:var(--white); font-size:12px; font-weight:850; }
+.mcp-chip.is-active { background:var(--blue); box-shadow:2px 2px 0 var(--line); }
+/* 翻页到首／末页时按钮置灰：报关标识结果每页 10 行，页码靠这两个按钮切 */
+.mcp-chip[disabled] { opacity:.42; cursor:not-allowed; box-shadow:none; }
+/* 表头齿轮：报关状态／报关标识两列的筛选入口，只占一个小角标的位置，别把表头撑高 */
+.mcp-gear { margin-left:6px; padding:0 3px; min-height:auto; border:0; background:transparent; color:#6f6d66; font-size:12px; line-height:1; cursor:pointer; vertical-align:middle; }
+.mcp-gear:hover { color:var(--ink); }
+/* 列名下面的「已筛选 N 项」：只在该列有筛选时出现，占一行小字，不挤走列名 */
+.mcp-filter-badge { display:block; margin-top:2px; font-size:10.5px; font-weight:700; color:#b45309; }
+/* 表格里「单独报关」的强调：只加字重＋颜色，不加底色、不动字号（避免行高变化把密排表格撑开）；
+   带 nowrap/keep-all，「单独报关」这个标记在任何宽度下都不被拆行。空值同步弱化成灰，靠对比显出重点。 */
+.mcp-cell-em { font-weight: 800; color: #b45309; white-space: nowrap; word-break: keep-all; line-break: strict; }
+.mcp-cell-muted { color: #8a8f98; }
+/* 数字＋单位、括号计数这类不可断开的片段（如「（153 个）」）。 */
+.mcp-nowrap { white-space: nowrap; word-break: keep-all; line-break: strict; }
+/* 运单号判断：结果里不同运单号 ≤3 个时，表格下方给「每个报关件是否正常」的总结。
+   正常走绿、可能漏标走琥珀；列表缩进一级，避免和表格正文抢视觉。 */
+.mcp-verdicts { margin-top:10px; padding:10px 12px; border:1.5px solid var(--line); border-radius:12px; background:rgba(217,234,212,.28); }
+.mcp-verdicts > ul { margin:0; padding-left:18px; }
+.mcp-verdicts li.mcp-verdict { margin:5px 0; font-size:12px; line-height:1.55; }
+.mcp-verdicts li.mcp-verdict.is-ok > strong { color:#0f7b45; }
+.mcp-verdicts li.mcp-verdict.has-warn > strong { color:#b45309; }
+.mcp-verdicts li.mcp-verdict > ul { margin:4px 0 0; padding-left:16px; color:var(--muted); }
+/* 报关查询下拉：原生 datalist 没有可见入口，客服点不开；这里做成可见的组合框（可搜索、可手填）。 */
+.mcp-combo { position:relative; display:block; }
+.mcp-combo input { width:100%; padding-right:34px; }
+.mcp-combo-toggle { position:absolute; right:4px; top:50%; transform:translateY(-50%); min-height:28px; height:28px; width:26px; padding:0; border:0; border-radius:7px; background:transparent; font-size:12px; font-weight:900; color:var(--muted); cursor:pointer; }
+.mcp-combo-toggle:active { background:var(--blue); }
+.mcp-combo-panel { position:absolute; z-index:30; left:0; right:0; top:calc(100% + 4px); max-height:240px; overflow:auto; padding:4px; border:1.5px solid var(--line); border-radius:10px; background:var(--white); box-shadow:3px 3px 0 var(--line); }
+.mcp-combo-item { display:block; width:100%; text-align:left; padding:7px 9px; border:0; border-radius:7px; background:transparent; font-size:13px; font-weight:750; line-break:strict; word-break:keep-all; }
+.mcp-combo-item:hover, .mcp-combo-item.is-active { background:var(--blue); }
+.mcp-combo-empty { padding:8px 9px; font-size:12px; color:var(--muted); text-align:left; }
+.mcp-table-wrap { margin-top:10px; overflow-x:auto; border:2px solid var(--line); border-radius:12px; background:var(--white); }
+.mcp-table { width:100%; border-collapse:collapse; font-size:11.5px; min-width:0; table-layout:fixed; }
+.mcp-table th, .mcp-table td { padding:8px 10px; text-align:left; vertical-align:top; border-bottom:1px solid rgba(38,39,36,.18); white-space:normal; line-height:1.55; overflow-wrap:normal; word-break:normal; word-break:auto-phrase; line-break:strict; text-wrap:pretty; }
+.mcp-table th:first-child, .mcp-table td:first-child { width:80px; font-variant-numeric:tabular-nums; }
+.mcp-table th:last-child, .mcp-table td:last-child { width:98px; }
+.mcp-table th { background:rgba(207,229,244,.55); font-weight:900; }
+/* 报关全部信息：8 项各占一列，窄屏横向滚动，不把字段重新挤回一格。 */
+.mcp-table-customs-all { min-width:1320px; table-layout:fixed; }
+.mcp-table-customs-all th:first-child, .mcp-table-customs-all td:first-child,
+.mcp-table-customs-all th:last-child, .mcp-table-customs-all td:last-child { width:auto; }
+.mcp-table-customs-all col:nth-child(1) { width:13%; }
+.mcp-table-customs-all col:nth-child(2) { width:12%; }
+.mcp-table-customs-all col:nth-child(3) { width:14%; }
+.mcp-table-customs-all col:nth-child(4) { width:9%; }
+.mcp-table-customs-all col:nth-child(5) { width:12%; }
+.mcp-table-customs-all col:nth-child(6) { width:14%; }
+.mcp-table-customs-all col:nth-child(7) { width:9%; }
+.mcp-table-customs-all col:nth-child(8) { width:17%; }
+.mcp-customs-ticket { margin-top:10px; border:1.5px solid var(--line); border-radius:12px; background:var(--white); overflow:hidden; }
+.mcp-customs-ticket > summary { padding:10px 12px; cursor:pointer; font-size:13px; font-weight:900; background:rgba(207,229,244,.35); }
+.mcp-customs-toolbar { display:flex; flex-wrap:wrap; align-items:end; gap:10px; padding:10px 12px 0; }
+.mcp-customs-toolbar label { display:grid; gap:4px; font-size:11px; font-weight:800; color:var(--muted); }
+.mcp-customs-toolbar input[type="search"] { min-width:260px; padding:7px 9px; border:1.5px solid var(--line); border-radius:8px; background:var(--white); color:var(--ink); }
+.mcp-customs-toolbar .mcp-customs-empty-toggle { display:flex; align-items:center; gap:6px; padding-bottom:7px; }
+.mcp-customs-tabs { display:flex; gap:6px; padding:10px 12px 0; overflow-x:auto; }
+.mcp-customs-tabs button { flex:0 0 auto; padding:6px 10px; border:1.5px solid var(--line); border-radius:999px; background:var(--white); font-size:11px; font-weight:850; cursor:pointer; }
+.mcp-customs-tabs button[aria-selected="true"] { background:var(--blue); box-shadow:2px 2px 0 var(--line); }
+.mcp-customs-ticket > .mcp-table-wrap { margin:10px 12px 12px; }
+.mcp-customs-kv { min-width:720px; table-layout:auto; }
+.mcp-customs-kv th:first-child, .mcp-customs-kv td:first-child { width:22%; font-variant-numeric:normal; }
+.mcp-customs-kv th:nth-child(2), .mcp-customs-kv td:nth-child(2) { width:38%; }
+.mcp-customs-kv th:last-child, .mcp-customs-kv td:last-child { width:40%; }
+.mcp-customs-kv code { font-size:10.5px; color:var(--muted); overflow-wrap:anywhere; }
+@media (max-width:640px) {
+  .mcp-customs-toolbar { align-items:stretch; }
+  .mcp-customs-toolbar label { width:100%; }
+  .mcp-customs-toolbar input[type="search"] { min-width:0; width:100%; }
+}
+/* 对照表：三列等宽分配，绝不复用上面 80px/98px 的单据列宽（那会把「实际文件」挤成竖条） */
+.mcp-table-which th:first-child, .mcp-table-which td:first-child,
+.mcp-table-which th:last-child, .mcp-table-which td:last-child { width:auto; font-variant-numeric:normal; }
+.mcp-table-which col:nth-child(1) { width:22%; }
+.mcp-table-which col:nth-child(2) { width:26%; }
+.mcp-table-which col:nth-child(3) { width:52%; }
+.mcp-table-which td { font-size:12px; }
+.mcp-table-which td:nth-child(3) { color:var(--muted); }
+.mcp-table tbody tr:last-child td { border-bottom:0; }
+.mcp-table tbody tr[hidden] { display:none; }
+
+/* 结果：逐条列表 */
+.mcp-version { margin-top:8px; font-size:12px; color:var(--muted); }
+/* 报关查询的文字回答（问到 1~7 项就直接给值，不出表） */
+.customs-answer-text { margin:8px 0 0; font-size:15px; font-weight:700; line-height:1.75; }
+.customs-answer-list { margin:4px 0 0; padding-left:20px; display:grid; gap:2px; }
+.customs-answer-list li { font-size:14px; line-height:1.75; }
+.mcp-list { margin:10px 0 0; padding:0; list-style:none; display:grid; gap:6px; }
+.mcp-list li { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:8px 12px; border:1.5px solid var(--line); border-radius:11px; background:var(--white); font-size:13px; }
+.mcp-list li.is-missing { background:rgba(239,184,171,.4); }
+.mcp-list li.is-optional { background:rgba(222,215,238,.4); }
+.mcp-list em { font-style:normal; font-weight:850; color:var(--muted); }
+.mcp-progress { display:flex; flex-wrap:wrap; gap:6px; margin:12px 0 0; padding:0; list-style:none; counter-reset:mcp-step; }
+.mcp-progress li { display:flex; align-items:center; gap:6px; padding:4px 10px; border:1.5px solid var(--line); border-radius:999px; background:var(--white); font-size:11px; color:var(--muted); counter-increment:mcp-step; }
+.mcp-progress li::before { content:counter(mcp-step); display:grid; place-items:center; width:16px; height:16px; border-radius:999px; background:rgba(38,39,36,.12); font-size:10px; font-weight:900; }
+.mcp-progress li.is-done { background:var(--green); color:var(--ink); }
+.mcp-progress li.is-now { box-shadow:2px 2px 0 var(--line); color:var(--ink); font-weight:900; }
+
+@media (max-width:760px),(pointer:coarse) {
+  .mcp-file { flex-direction:row; }
+  .mcp-facts > div { grid-template-columns:56px 1fr; }
+  .mcp-actions button { flex:1 1 auto; }
+  .mcp-drawer { width:100vw; border-left:0; }
+}
+
+/* ── 输入框附件（原型 30-item6-final 的 S1a／S1b） ─────────────────────────── */
+/* 左下角纯加号：无描边、无文字，44px 触达区；与语气组同一行，语气组靠右 */
+.composer-add{position:absolute;left:10px;bottom:7px;display:grid;place-items:center;width:44px;height:44px;min-height:44px;padding:0;border:0;background:transparent;color:#4f545b;font-size:26px;line-height:1;font-weight:400;border-radius:12px;pointer-events:auto}
+.composer-add:hover{color:var(--ink);background:rgba(32,33,31,.06)}
+.composer-add:focus-visible{outline:2px solid var(--line);outline-offset:2px}
+/* 已选文件：在输入框内、正文下方一行小卡片 */
+.composer-files{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 34px;padding:0}
+.composer-file{display:inline-flex;align-items:center;gap:6px;max-width:100%;padding:4px 6px 4px 4px;border:1.5px solid var(--line);border-radius:10px;background:rgba(217,234,212,.55);font-size:12px}
+.composer-file-icon{display:grid;place-items:center;width:28px;height:24px;border-radius:7px;background:var(--white);border:1.5px solid var(--line);font-size:9px;font-weight:900;letter-spacing:.02em}
+.composer-file-name{max-width:190px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:800}
+.composer-file-size{color:var(--muted);font-variant-numeric:tabular-nums}
+.composer-file-remove{width:22px;height:22px;min-height:22px;padding:0;display:grid;place-items:center;border:0;border-radius:999px;background:transparent;color:var(--muted);font-size:12px;line-height:1}
+.composer-file-remove:hover{background:var(--coral);color:var(--ink)}
+.composer-file-notice{margin:0;font-size:12px;color:var(--hint-text);font-weight:800}
+/* 拖拽：整块输入区高亮 + 一句提示 */
+.composer.is-dropping{border-color:var(--line);background:rgba(217,234,212,.55);box-shadow:inset 0 0 0 3px rgba(38,39,36,.18),var(--shadow)}
+.composer-drop-hint{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:8px 16px;border:2px solid var(--line);border-radius:12px;background:var(--white);font-size:14px;font-weight:900;pointer-events:none}
+/* 问题气泡里的附件小条 */
+.message-files{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.message-file{display:inline-flex;align-items:center;gap:6px;padding:2px 8px;border:1.5px solid var(--line);border-radius:999px;background:rgba(255,253,248,.9);font-size:11px;font-weight:800}
+.message-file > span:first-child{display:inline-grid;place-items:center;min-width:26px;height:18px;border-radius:5px;background:var(--lavender);font-size:9px}
+.message-file em{font-style:normal;color:var(--muted);font-weight:700}
+@media (max-width:760px),(pointer:coarse){.composer-add{left:8px;bottom:6px;width:40px;height:40px;font-size:23px}.composer-file-name{max-width:120px}}
+
+/* 闲聊气泡：与业务答复视觉区分（左侧琥珀条 + 灰底），避免被当成对客口径 */
+.message-assistant.chitchat-bubble{background:#f3efe6;border-left:6px solid var(--orange)}
+.message-assistant.chitchat-bubble .message-label{color:var(--hint-text)}
+
+/* 右栏知识卡：与左栏同一套手绘风格，层级用小标签标出来（P0/P1/P2） */
+.context-card .card-topline{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.context-card h3{font-size:14px;line-height:1.45}
+.context-card p{font-size:12.5px;line-height:1.6;color:var(--ink)}
+.context-card small.answer-source{display:block;margin-top:6px;color:var(--muted);font-size:11px}
+
+/* TMS 查询结果：查+润 的话术块与原始值折叠（2026-11-23） */
+.tms-polished { margin: 0 0 6px; }
+.tms-raw { margin-top: 8px; }
+.tms-raw > summary { cursor: pointer; font-size: 13px; color: #5b6b70; }
+.tms-raw > summary:hover { text-decoration: underline; }
+/* 上游原值：灰底等宽小字，默认折叠，长内容自己滚，别把气泡撑长（2026-11-25） */
+.tms-raw-origin > summary { font-size: 12px; }
+.tms-raw-json {
+  margin: 6px 0 0;
+  padding: 8px 10px;
+  max-height: 260px;
+  overflow: auto;
+  background: #f4f5f6;
+  border: 1px solid #e3e6e8;
+  border-radius: 6px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11.5px;
+  line-height: 1.55;
+  color: #4a5b61;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+/* TMS 长查询的等待卡：复用产品的 Kirby，但把它的「按空格可以跳」小字换成我们自己的提示（2026-11-25） */
+.kb-wait .product-kirby-runner { margin: 6px 0 2px; }
+.kb-wait .product-kirby-runner small { display: none; }
+.kb-wait-note { margin: 0; font-size: 11.5px; }
+
+/* TMS 登录弹窗（2026-11-26）：授权过期时就地续期，不把人踢回登录页 */
+.tms-connect-mask { position: fixed; inset: 0; z-index: 9000; display: flex; align-items: center; justify-content: center;
+  background: rgba(32, 37, 34, .38); padding: 20px; }
+.tms-connect-card { width: min(420px, 100%); background: #fffdf8; border: 2px solid var(--ink, #202522); border-radius: 16px 12px 16px 12px;
+  padding: 18px 20px 16px; box-shadow: 4px 5px 0 rgba(32, 37, 34, .18); }
+.tms-connect-card h3 { margin: 0 0 6px; font-size: 16px; }
+.tms-connect-hint { margin: 0 0 12px; font-size: 12.5px; line-height: 1.6; color: var(--muted, #5b6b70); }
+.tms-connect-field { display: block; margin-bottom: 10px; font-size: 12.5px; color: var(--muted, #5b6b70); }
+.tms-connect-field input { display: block; width: 100%; margin-top: 4px; padding: 8px 10px; font-size: 14px;
+  border: 1.5px solid #c9cdcb; border-radius: 8px; background: #fff; color: var(--ink, #202522); }
+.tms-connect-field input:focus { outline: 2px solid #9fc3a8; outline-offset: 1px; }
+.tms-connect-msg { min-height: 18px; margin: 2px 0 10px; font-size: 12.5px; color: var(--muted, #5b6b70); }
+.tms-connect-msg.is-error { color: #b24e3d; }
+.tms-connect-card .mcp-actions { display: flex; gap: 8px; }
+
+/* 接口明细表（装箱明细 / 货箱勾选删除），2026-12-10 */
+.tms-table-wrap { margin-top:10px; overflow-x:auto; border:2px solid var(--line); border-radius:10px; background:#fff; }
+.tms-table-title { margin-top:10px; font-weight:800; color:var(--ink); }
+table.tms-table { width:100%; border-collapse:collapse; font-size:12.5px; }
+table.tms-table th, table.tms-table td { padding:6px 10px; border-bottom:1px solid var(--line); text-align:left; white-space:nowrap; }
+table.tms-table th { background:var(--bg2,#f3f1ea); font-weight:800; }
+table.tms-table tr:last-child td { border-bottom:none; }
+table.tms-table td.pick, table.tms-table th.pick { width:36px; text-align:center; }
+table.tms-table input[type="checkbox"] { width:16px; height:16px; cursor:pointer; }
+.tms-file-preview-wrap { position:relative; margin-top:6px; padding:10px 74px 10px 10px; border:1px solid var(--line); border-radius:8px; background:var(--bg2,#f3f1ea); }
+.tms-file-preview { margin:0; max-height:260px; overflow:auto; white-space:pre-wrap; font:12px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace; color:var(--ink); }
+.tms-file-copy { position:absolute; top:8px; right:8px; }

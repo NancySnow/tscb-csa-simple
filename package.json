@@ -1,0 +1,9 @@
+{
+  "dependencies": {
+    "@sparticuz/chromium": "^131.0.1",
+    "@xmldom/xmldom": "^0.9.12",
+    "exceljs": "^4.4.0",
+    "pg": "^8.23.1",
+    "playwright-core": "^1.66.1"
+  }
+}

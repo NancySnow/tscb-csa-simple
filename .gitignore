@@ -1,0 +1,9 @@
+.env
+private/
+node_modules/
+
+/review.json
+*.dump
+*.log
+*.pem
+*.key

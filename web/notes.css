@@ -1,0 +1,17 @@
+body.simple-notes .note,body.simple-notes .app-header,body.simple-notes .side-nav,body.simple-notes .panel{background:#fff;border:1px solid #cbd5e1;border-radius:10px;box-shadow:none}body.simple-notes .paper-noise{background:none}body.simple-notes .send-btn{background:#2563eb;border-color:#2563eb;color:#fff}
+
+:root{--paper:#f5f7fc;--ink:#16203a;--cream:#fff;--line:#e6eaf2;--muted:#59667f;--green:#edf3ff;--coral:#e5efff;--amber:#eef4ff;--deep:#165dff;--hint:#195ad4;--faint:#8d99af;--sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+body.simple-notes{background:#f5f7fc;color:#16203a;font:14px/1.65 var(--sans);letter-spacing:0}
+.simple-notes :is(.app-header,.page-brand,.traditional-header,.side-nav,.item,.note,.panel,.composer,.dock-box,.sheet,.file-page,.search-field,.nav-item,.tab-item,.pill-btn,.brand-mark,.page-mark,button,input,textarea){box-shadow:none;transform:none;border-color:#e6eaf2;border-width:1px}
+body.simple-notes :is(.app-header,.traditional-header,.page-brand){background:#fff;border-radius:0;border-bottom:1px solid #e6eaf2}
+.simple-notes :is(.item,.note,.panel,.composer,.dock-box,.sheet,.file-page,.search-panel){background:#fff;border:1px solid #e6eaf2;border-radius:14px;box-shadow:0 3px 12px #14203a06}
+.simple-notes :is(.item-tag,.tab-item,.pill-btn,.item-btn,.item-detail,.nav-item,.time-btn,.back-btn){background:#edf3ff;color:#165dff;border-radius:8px;font-weight:500}
+.simple-notes :is(.brand-mark,.page-mark,.publish,.send-btn,.dock-send,.nav-item.active,.nav-item.is-active,.tab-item.active,.tab-item.is-active,[aria-selected=true]){background:#165dff;color:white;border-radius:10px;border-color:#165dff}
+.simple-notes :is(button,a):hover{transform:none;filter:brightness(.96);box-shadow:none}
+.simple-notes .item-btn.danger{color:#aa3220;background:#fff0eb}
+.simple-notes .item-body{font-weight:400;line-height:1.8}
+.simple-notes .notes-top{display:flex;align-items:center;gap:10px;padding:calc(12px + env(safe-area-inset-top)) clamp(14px,3vw,36px) 12px;background:white;border-bottom:1px solid #e6eaf2}
+.notes-top h1{margin:0 auto 0 0;font-size:18px;line-height:1.5;color:#16203a}
+.simple-notes .notes-top :is(button,a){padding:6px 14px;font-size:14px;border:1px solid #e6eaf2;background:white;border-radius:9px;line-height:1.5;color:#59667f}
+.simple-notes .notes-top a{color:#165dff;background:#edf3ff}
+.simple-notes .notes-top{position:relative;z-index:20;flex:0 0 auto}
