@@ -7,3 +7,10 @@ node_modules/
 *.log
 *.pem
 *.key
+
+/backups/
+/logs/
+/v2/web/全接口对比.html
+
+._*
+/v2/server/tms-samples.json

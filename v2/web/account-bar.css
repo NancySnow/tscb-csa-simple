@@ -1,0 +1,82 @@
+/* ══ 共用账户条：所有页面右上角显示「姓名 + 退出」（与 /manage 同一套观感）══ */
+.account-bar { float:right; display:inline-flex; align-items:center; gap:10px; margin-right:4px; }
+.account-bar[hidden] { display:none !important; }
+/* 悬停 / 键盘聚焦：姓名单圆变绿，和 manage 的 .account-status 同一套反馈（#d9ead4 即 --green） */
+.account-bar .account-name { transition: background .12s ease, border-color .12s ease; }
+.account-bar .account-name:hover,
+.account-bar .account-name:focus-visible { background:#d9ead4; border-color:#316d58; border-style:solid; }
+.account-bar .account-name { max-width:160px; min-height:44px; padding:7px 14px; display:inline-flex; align-items:center; border:1.5px dashed #8d877d; border-radius:999px; background:transparent; color:var(--ink, #20211f); font:inherit; font-size:13px; font-weight:800; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.account-bar .account-logout { min-height:44px; padding:8px 4px; border:0; background:transparent; color:#285c66; font:inherit; font-size:15px; font-weight:800; text-decoration:underline; text-underline-offset:4px; cursor:pointer; white-space:nowrap; }
+/* 放在知识库头部按钮行里时不要浮到右边、也不要被按钮行的 flex:1 拉满 */
+.kb-header-actions .account-bar { float:none; margin-right:0; }
+.kb-header-actions .account-bar .account-name,
+.kb-header-actions .account-bar .account-logout { flex:none; }
+/* 手机两档（V2 口径）：竖屏按宽度 ≤760px、横屏按「触屏 + 横握 + 高度 ≤540px」判定。
+   只写 max-width:760px 会漏掉手机横屏（iPhone 16 横屏 852×393，宽度已超过 760），
+   表现为「竖屏看不到、一转横就冒出来」。加 max-height:540px 是为了不误伤 iPad（768 高）。 */
+@media (max-width:760px), (pointer:coarse) and (orientation:landscape) and (max-height:540px) { .account-bar { display:none; } }
+/* 知识库头部是 /knowledge 上唯一的页头，手机端也要能看到姓名和退出 */
+@media (max-width:760px), (pointer:coarse) and (orientation:landscape) and (max-height:540px) { .kb-header-actions .account-bar { display:inline-flex; } }
+
+/* ══ 账户菜单：全站唯一实现（account-bar.js 生成）。样式写死颜色，没加载 styles.css 的页面也能用 ══ */
+.avatar-account-menu { position:fixed; z-index:80; width:190px; padding:6px; border:2px solid #20211f; border-radius:12px; background:#fffdf8; box-shadow:3px 3px 0 rgba(32,33,31,.22); }
+.avatar-account-menu[hidden] { display:none !important; }
+.avatar-account-menu button { display:block; width:100%; min-height:40px; padding:7px 10px; border:0; border-radius:8px; background:transparent; color:#20211f; font:inherit; font-size:14px; font-weight:500; text-align:left; cursor:pointer; }
+.avatar-account-menu button:hover { background:#efe7db; }
+.avatar-account-menu .account-logout { color:#a23d30; border-top:1px dashed #aaa59b; border-radius:0 0 8px 8px; }
+
+
+/* ══ 同一张卡片的编辑态：点「修改姓名/账号/密码」就地变成表单，不再弹第二个窗口 ══ */
+.avatar-account-menu.is-editing { width:296px; padding:10px; }
+.avatar-account-menu .acct-edit { display:block; }
+.avatar-account-menu .acct-edit-head { display:flex; align-items:center; justify-content:space-between; gap:8px; padding:0 2px 8px; border-bottom:1px dashed #aaa59b; }
+.avatar-account-menu .acct-edit-head strong { font-size:13px; font-weight:900; }
+.avatar-account-menu .acct-x { width:28px; min-height:28px; padding:0; border:0; border-radius:7px; background:transparent; color:#20211f; font-size:17px; line-height:1; cursor:pointer; }
+.avatar-account-menu .acct-x:hover { background:#efe7db; }
+.avatar-account-menu .acct-field { display:block; margin-top:9px; }
+.avatar-account-menu .acct-field > span { display:block; margin-bottom:3px; color:#6f6d66; font-size:10.5px; font-weight:800; }
+.avatar-account-menu .acct-field b { color:#a23d30; }
+.avatar-account-menu .acct-field input { width:100%; min-height:34px; padding:6px 9px; border:1.5px solid #20211f; border-radius:8px; background:#fffdf8; color:#20211f; font:inherit; font-size:13px; }
+.avatar-account-menu .acct-field input:focus { outline:2px solid #4f7d9e; outline-offset:1px; }
+.avatar-account-menu .acct-msg { margin-top:9px; padding:6px 8px; border:1.4px solid #20211f; border-radius:7px; background:#f2b8ab; color:#20211f; font-size:11.5px; font-weight:700; }
+.avatar-account-menu .acct-msg[hidden] { display:none !important; }
+.avatar-account-menu .acct-actions { display:flex; align-items:center; justify-content:flex-end; gap:8px; margin-top:10px; padding-top:9px; border-top:1px dashed #aaa59b; }
+.avatar-account-menu .acct-btn { min-height:34px; padding:0 12px; border:1.5px solid #20211f; border-radius:9px; background:#fffdf8; color:#20211f; font:inherit; font-size:12.5px; font-weight:800; cursor:pointer; }
+.avatar-account-menu .acct-btn:hover { background:#efe7db; }
+.avatar-account-menu .acct-save { background:#d7e8cb; box-shadow:1.5px 2px 0 #20211f; }
+.avatar-account-menu .acct-save:disabled { opacity:.55; cursor:not-allowed; box-shadow:none; }
+
+/* ══ 头像展示（PR-0001）：有头像显示头像，没有就什么都不加，保持「只显示姓名」的原样 ══ */
+/* 账号条里的独立圆形缩略图，跟姓名并排 */
+.account-bar .account-avatar { display:inline-grid; place-items:center; width:38px; height:38px; flex:none; border:1.5px solid #20211f; border-radius:50%; background:#efe7db; overflow:hidden; }
+.account-bar .account-avatar[hidden] { display:none !important; }
+.account-bar .account-avatar img { width:100%; height:100%; object-fit:cover; display:block; }
+/* 人形按钮（手机端竖条、侧栏账号行、manage 顶栏、地图页）直接变成头像 */
+[data-avatar-menu].has-avatar { background-size:cover !important; background-position:center !important; background-repeat:no-repeat !important; }
+[data-avatar-menu].has-avatar > svg { display:none !important; }
+[data-avatar-menu].has-avatar .sidebar-account-avatar { color:transparent; background-size:cover; background-position:center; }
+/* 不在账号条里的「姓名药丸」（manage 顶栏）：头像画在背景上，文字自己会滚掉就重设，不怕被 textContent 覆盖 */
+.account-name.has-avatar,
+.account-status.has-avatar { padding-left:42px !important; background-repeat:no-repeat !important; background-size:26px 26px !important; background-position:10px center !important; }
+
+/* ══ 修改头像弹窗：全站第二个弹窗。改姓名/账号/密码必须输当前密码，改头像不输，
+   两者混在一张卡里会逼用户为换头像输密码，所以这里故意不复用上面的编辑卡。══ */
+.acct-avatar-overlay { position:fixed; inset:0; z-index:95; display:grid; place-items:center; padding:18px; background:rgba(32,33,31,.42); }
+.acct-avatar-overlay[hidden] { display:none !important; }
+.acct-avatar-dialog { width:min(340px,100%); padding:12px; border:2px solid #20211f; border-radius:14px; background:#fffdf8; box-shadow:4px 5px 0 rgba(32,33,31,.28); }
+.acct-avatar-dialog .acct-edit-head { display:flex; align-items:center; justify-content:space-between; gap:8px; padding:0 2px 8px; border-bottom:1px dashed #aaa59b; }
+.acct-avatar-dialog .acct-edit-head strong { font-size:13px; font-weight:900; }
+.acct-avatar-dialog .acct-x { width:28px; min-height:28px; padding:0; border:0; border-radius:7px; background:transparent; color:#20211f; font-size:17px; line-height:1; cursor:pointer; }
+.acct-avatar-dialog .acct-x:hover { background:#efe7db; }
+.acct-avatar-dialog .acct-avatar-hint { margin-top:8px; color:#6f6d66; font-size:11px; line-height:1.5; }
+.acct-avatar-dialog .acct-avatar-stage { display:grid; place-items:center; width:132px; height:132px; margin:12px auto 0; border:1.6px dashed #8d877d; border-radius:50%; background:#efe7db center/cover no-repeat; color:#6f6d66; font-size:11px; font-weight:800; text-align:center; }
+.acct-avatar-dialog .acct-avatar-stage.has-image { border-style:solid; border-color:#20211f; }
+.acct-avatar-dialog .acct-avatar-pick { display:block; width:100%; margin-top:12px; }
+.acct-avatar-dialog .acct-msg { margin-top:9px; padding:6px 8px; border:1.4px solid #20211f; border-radius:7px; background:#f2b8ab; color:#20211f; font-size:11.5px; font-weight:700; }
+.acct-avatar-dialog .acct-msg.is-ok { background:#d7e8cb; }
+.acct-avatar-dialog .acct-msg[hidden] { display:none !important; }
+.acct-avatar-dialog .acct-actions { display:flex; align-items:center; justify-content:flex-end; gap:8px; margin-top:10px; padding-top:9px; border-top:1px dashed #aaa59b; }
+.acct-avatar-dialog .acct-btn { min-height:34px; padding:0 12px; border:1.5px solid #20211f; border-radius:9px; background:#fffdf8; color:#20211f; font:inherit; font-size:12.5px; font-weight:800; cursor:pointer; }
+.acct-avatar-dialog .acct-btn:hover { background:#efe7db; }
+.acct-avatar-dialog .acct-save { background:#d7e8cb; box-shadow:1.5px 2px 0 #20211f; }
+.acct-avatar-dialog .acct-save:disabled { opacity:.55; cursor:not-allowed; box-shadow:none; }

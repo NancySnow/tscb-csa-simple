@@ -1,0 +1,17 @@
+# 简洁版默认入口。绘画版仍可通过 :8800 直连。
+server {
+    listen 80;
+    listen [::]:80;
+    server_name csa.tiansheng.lan;
+    client_max_body_size 50m;
+    access_log /var/log/nginx/csa.tiansheng.lan.access.log;
+    error_log /var/log/nginx/csa.tiansheng.lan.error.log warn;
+    include proxy_params;
+    proxy_read_timeout 300s;
+    proxy_http_version 1.1;
+    proxy_set_header Connection "";
+    proxy_buffering off;
+    proxy_cache off;
+
+    location / { proxy_pass http://127.0.0.1:8801; }
+}

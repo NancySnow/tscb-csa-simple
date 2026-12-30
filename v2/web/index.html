@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>知识问答 Agent · 天盛</title>
+<link rel="stylesheet" href="/tools.css?v=independent2"><link rel="stylesheet" href="/simple.css?v=independent2"></head>
+<body>
+<form id="login" hidden>
+<div class="mark"></div><h1>知识问答 Agent</h1><p>天盛跨境物流 · 客服工作台</p>
+<select id="loginMode"><option value="tms">TMS 账号登录</option><option value="password">简单密码登录</option></select>
+<input id="username" autocomplete="username" placeholder="账号 / 手机号" required>
+<input id="password" type="password" autocomplete="current-password" placeholder="密码" required>
+<button class="primary">登录</button><small id="loginError"></small></form>
+<div id="shell" hidden>
+<aside id="left"><div class="brand"><div class="mark"></div><div><strong>知识问答 Agent</strong><small>天盛跨境物流 · 客服话术</small></div></div>
+<button class="primary" id="fresh">＋　新建对话</button>
+<button id="edit">✎　编辑知识库</button><button id="docs">▤　文档库</button>
+<a href="/traditional-search.html">▧　共享笔记</a>
+<h4>知识分类</h4><div id="tree"></div><h4>常用问题</h4><div id="hot"></div>
+<footer><span id="who"></span></footer></aside>
+<main><header><button id="openNav" aria-label="菜单">☰</button><strong id="title">新对话</strong><span id="badge">知识问答</span><button id="openHistory" aria-controls="right">历史记录</button><button id="logout">退出</button></header>
+<section id="messages" aria-live="polite"></section>
+<div id="compose"><textarea id="question" rows="3" placeholder="输入客户的问题，例如：客户要做 9810 报关，需要哪些资质？"></textarea>
+<div class="actions"><div id="tones"><button data-tone="pro" class="active">客服</button><button data-tone="cute">萌妹</button><button data-tone="judge">法官</button></div>
+<label title="上传 TMS 预检表" id="clip">＋<input type="file" id="upload" hidden accept=".xls,.xlsx"></label>
+<div id="send"><button data-action="tms">TMS</button><button data-action="查">查</button><button data-action="润">润</button><button data-action="查+润" class="primary">查+润</button></div></div></div>
+<div id="hint"><span><b>TMS</b> 业务操作 <kbd>Alt+Enter</kbd></span><span><b>查</b> 查知识 <kbd>Enter</kbd></span><span><b>润</b> 润色 <kbd>Ctrl/⌘+Enter</kbd></span><span><b>查+润</b> 查后润色 <kbd>Ctrl/⌘+Shift+Enter</kbd></span><span><b>换行</b> <kbd>Shift+Enter</kbd></span></div></main>
+<aside id="right"><header><strong>历史记录</strong><button id="refresh" title="刷新">↻</button><button id="foldHistory" aria-controls="right">收起</button></header>
+<input type="search" id="filter" placeholder="搜索客户或会话标题"><div class="line"><select id="projects" aria-label="客户"></select><button id="newProject" title="新建客户">＋</button></div><div id="history"></div></aside></div>
+<dialog id="modal"><header><strong id="heading"></strong><button id="close">✕</button></header><div id="content"></div></dialog>
+<div id="toast" hidden></div>
+<script src="/cargo-panel.js?v=independent2"></script><script src="/declaration.js?v=independent2"></script><script src="/tms-answer.js?v=independent2"></script><script src="/simple.js?v=independent2"></script></body></html>

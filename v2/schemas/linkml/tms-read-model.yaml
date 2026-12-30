@@ -1,0 +1,233 @@
+id: https://tiansheng.example/schema/tms-read-model
+name: tms_read_model
+title: 天盛客服 TMS 只读接口标准模型
+description: >-
+  TMS MCP 返回值经过适配后的内部标准模型。第一批覆盖报关件信息、
+  运单轨迹和保险费三个只读工具；原始 TMS 字段不直接暴露给下游。
+license: https://creativecommons.org/publicdomain/zero/1.0/
+version: 0.1.0
+prefixes:
+  linkml: https://w3id.org/linkml/
+  tms: https://tiansheng.example/schema/tms-read-model/
+default_prefix: tms
+default_range: string
+imports:
+  - linkml:types
+
+classes:
+  TrackingResponse:
+    tree_root: true
+    description: 运单轨迹查询的内部标准响应。
+    attributes:
+      shipments:
+        range: TrackingShipment
+        multivalued: true
+        inlined_as_list: true
+        required: true
+
+  TrackingShipment:
+    attributes:
+      waybill_no:
+        range: string
+        required: true
+        pattern: ^.+$
+      customer_name:
+        range: string
+      shipment_status:
+        range: string
+      events:
+        range: TrackingEvent
+        multivalued: true
+        inlined_as_list: true
+        required: true
+
+  TrackingEvent:
+    attributes:
+      created_by:
+        range: string
+      created_at:
+        range: string
+      updated_by:
+        range: string
+      updated_at:
+        range: string
+      description:
+        range: string
+        required: true
+        pattern: ^.+$
+      remarks:
+        range: string
+      occurred_at:
+        range: string
+      transport_status:
+        range: string
+
+  InsuranceResponse:
+    tree_root: true
+    description: 保险费查询的内部标准响应。
+    attributes:
+      shipments:
+        range: InsuranceShipment
+        multivalued: true
+        inlined_as_list: true
+        required: true
+
+  InsuranceShipment:
+    attributes:
+      waybill_no:
+        range: string
+        required: true
+        pattern: ^.+$
+      customer_name:
+        range: string
+      shipment_status:
+        range: string
+      fees:
+        range: InsuranceFee
+        multivalued: true
+        inlined_as_list: true
+        required: true
+
+  InsuranceFee:
+    attributes:
+      business_time:
+        range: string
+      category_name:
+        range: string
+        required: true
+        pattern: ^.*保险费.*$
+      currency_name:
+        range: string
+      billing_unit:
+        range: string
+      unit_price:
+        range: float
+      total_amount:
+        range: float
+        required: true
+      description:
+        range: string
+
+  CustomsResponse:
+    tree_root: true
+    description: 报关件信息查询的内部标准响应。
+    attributes:
+      statistics:
+        range: CustomsStatistics
+        required: true
+        inlined: true
+      declarations:
+        range: CustomsDeclaration
+        multivalued: true
+        inlined_as_list: true
+        required: true
+      page:
+        range: PageInfo
+        required: true
+        inlined: true
+
+  CustomsStatistics:
+    attributes:
+      total:
+        range: integer
+        minimum_value: 0
+        required: true
+      status_counts:
+        range: StatusCount
+        multivalued: true
+        inlined_as_list: true
+        required: true
+      error:
+        range: string
+
+  StatusCount:
+    attributes:
+      code:
+        range: string
+        required: true
+      name:
+        range: string
+        required: true
+      count:
+        range: integer
+        minimum_value: 0
+        required: true
+
+  CustomsDeclaration:
+    attributes:
+      internal_customs_no:
+        range: string
+        required: true
+        pattern: ^.+$
+      customer_name:
+        range: string
+      customer_numbers:
+        range: string
+        multivalued: true
+      customs_status:
+        range: CustomsStatus
+        required: true
+      created_at:
+        range: string
+      waybill_numbers:
+        range: string
+        multivalued: true
+      operation_logs:
+        range: CustomsOperationLog
+        multivalued: true
+        inlined_as_list: true
+
+  CustomsOperationLog:
+    attributes:
+      user_name:
+        range: string
+      module_name:
+        range: string
+      action_name:
+        range: string
+      occurred_at:
+        range: string
+
+  PageInfo:
+    attributes:
+      page_number:
+        range: integer
+        minimum_value: 0
+        required: true
+      page_size:
+        range: integer
+        minimum_value: 0
+        required: true
+      total_count:
+        range: integer
+        minimum_value: 0
+        required: true
+      total_pages:
+        range: integer
+        minimum_value: 0
+        required: true
+      has_next:
+        range: boolean
+        required: true
+      has_previous:
+        range: boolean
+        required: true
+      paged:
+        range: boolean
+        required: true
+
+enums:
+  CustomsStatus:
+    permissible_values:
+      PENDING:
+      CUSTOMER_SUBMITTED_PLAN:
+      PLAN_CONFIRMED:
+      DOCUMENTS_PROVIDED:
+      PRE_ENTRY_FORM_PROVIDED:
+      PRE_ENTRY_CONFIRMED:
+      SINGLE_WINDOW_DRAFT:
+      DECLARATION_ARRANGING:
+      CUSTOMS_RELEASED:
+      FORM_RETURNED:
+      ARCHIVE:
+      CANCEL:

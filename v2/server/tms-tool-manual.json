@@ -1,0 +1,2916 @@
+{
+ "generatedAt": "2026-12-03T02:06:01.578Z",
+ "coverage": {
+  "total": 48,
+  "withParams": 46,
+  "withFields": 44,
+  "withSample": 8,
+  "missingFields": [
+   "senddata/get_transfer_number",
+   "senddata/get_wayBill_packBox",
+   "senddata/get_wayBill_service_side",
+   "senddata/get_wayBill_transfer_number"
+  ],
+  "missingParams": [
+   "customs/get_customs_documents",
+   "customs/get_customs_documents_list"
+  ]
+ },
+ "tools": {
+  "templates/get_template_list": {
+   "id": "templates/get_template_list",
+   "service": "templates",
+   "tool": "get_template_list",
+   "kind": "list",
+   "name": "列出全部下单模板类型与文件名",
+   "purpose": "# 系统下单模板 MCP 接口文档",
+   "docSection": "",
+   "docFile": "系统下单模板、下单指引__接口文档.md",
+   "params": [
+    {
+     "name": "file_content",
+     "type": "string",
+     "required": "是",
+     "desc": "下单模板 Excel 的 Base64 编码内容"
+    }
+   ],
+   "paramsSource": "doc",
+   "businessParams": [],
+   "catalogArgKeys": [],
+   "returnFields": [
+    {
+     "field": "template_type",
+     "type": "",
+     "desc": "业务类型，固定为 天盛系统下单流程指引（不带文件名中的日期后缀）"
+    },
+    {
+     "field": "file_name",
+     "type": "",
+     "desc": "指引文件名"
+    },
+    {
+     "field": "file_path",
+     "type": "",
+     "desc": "服务端文件完整路径"
+    },
+    {
+     "field": "file_size",
+     "type": "",
+     "desc": "文件大小（字节）"
+    },
+    {
+     "field": "content_type",
+     "type": "",
+     "desc": "MIME 类型（如 application/pdf）"
+    },
+    {
+     "field": "encoding",
+     "type": "",
+     "desc": "固定 base64"
+    },
+    {
+     "field": "file_content",
+     "type": "",
+     "desc": "文件内容（base64），解码后即为原始文件"
+    },
+    {
+     "field": "success",
+     "type": "",
+     "desc": "是否获取成功"
+    },
+    {
+     "field": "msg",
+     "type": "",
+     "desc": "处理结果说明"
+    }
+   ],
+   "sample": null
+  },
+  "templates/get_template": {
+   "id": "templates/get_template",
+   "service": "templates",
+   "tool": "get_template",
+   "kind": "file",
+   "name": "按类型下发下单模板文件",
+   "purpose": "# 系统下单模板 MCP 接口文档",
+   "docSection": "",
+   "docFile": "系统下单模板、下单指引__接口文档.md",
+   "params": [
+    {
+     "name": "file_content",
+     "type": "string",
+     "required": "是",
+     "desc": "下单模板 Excel 的 Base64 编码内容"
+    }
+   ],
+   "paramsSource": "doc",
+   "businessParams": [
+    "template_type"
+   ],
+   "catalogArgKeys": [
+    "template_type"
+   ],
+   "returnFields": [
+    {
+     "field": "template_type",
+     "type": "",
+     "desc": "业务类型，固定为 天盛系统下单流程指引（不带文件名中的日期后缀）"
+    },
+    {
+     "field": "file_name",
+     "type": "",
+     "desc": "指引文件名"
+    },
+    {
+     "field": "file_path",
+     "type": "",
+     "desc": "服务端文件完整路径"
+    },
+    {
+     "field": "file_size",
+     "type": "",
+     "desc": "文件大小（字节）"
+    },
+    {
+     "field": "content_type",
+     "type": "",
+     "desc": "MIME 类型（如 application/pdf）"
+    },
+    {
+     "field": "encoding",
+     "type": "",
+     "desc": "固定 base64"
+    },
+    {
+     "field": "file_content",
+     "type": "",
+     "desc": "文件内容（base64），解码后即为原始文件"
+    },
+    {
+     "field": "success",
+     "type": "",
+     "desc": "是否获取成功"
+    },
+    {
+     "field": "msg",
+     "type": "",
+     "desc": "处理结果说明"
+    }
+   ],
+   "sample": null
+  },
+  "templates/get_order_guide_list": {
+   "id": "templates/get_order_guide_list",
+   "service": "templates",
+   "tool": "get_order_guide_list",
+   "kind": "list",
+   "name": "列下单指引文件清单",
+   "purpose": "# 系统下单模板 MCP 接口文档",
+   "docSection": "",
+   "docFile": "系统下单模板、下单指引__接口文档.md",
+   "params": [
+    {
+     "name": "file_content",
+     "type": "string",
+     "required": "是",
+     "desc": "下单模板 Excel 的 Base64 编码内容"
+    }
+   ],
+   "paramsSource": "doc",
+   "businessParams": [],
+   "catalogArgKeys": [],
+   "returnFields": [
+    {
+     "field": "template_type",
+     "type": "",
+     "desc": "业务类型，固定为 天盛系统下单流程指引（不带文件名中的日期后缀）"
+    },
+    {
+     "field": "file_name",
+     "type": "",
+     "desc": "指引文件名"
+    },
+    {
+     "field": "file_path",
+     "type": "",
+     "desc": "服务端文件完整路径"
+    },
+    {
+     "field": "file_size",
+     "type": "",
+     "desc": "文件大小（字节）"
+    },
+    {
+     "field": "content_type",
+     "type": "",
+     "desc": "MIME 类型（如 application/pdf）"
+    },
+    {
+     "field": "encoding",
+     "type": "",
+     "desc": "固定 base64"
+    },
+    {
+     "field": "file_content",
+     "type": "",
+     "desc": "文件内容（base64），解码后即为原始文件"
+    },
+    {
+     "field": "success",
+     "type": "",
+     "desc": "是否获取成功"
+    },
+    {
+     "field": "msg",
+     "type": "",
+     "desc": "处理结果说明"
+    }
+   ],
+   "sample": null
+  },
+  "templates/get_order_guide": {
+   "id": "templates/get_order_guide",
+   "service": "templates",
+   "tool": "get_order_guide",
+   "kind": "file",
+   "name": "下发下单指引 PDF",
+   "purpose": "# 系统下单模板 MCP 接口文档",
+   "docSection": "",
+   "docFile": "系统下单模板、下单指引__接口文档.md",
+   "params": [
+    {
+     "name": "file_content",
+     "type": "string",
+     "required": "是",
+     "desc": "下单模板 Excel 的 Base64 编码内容"
+    }
+   ],
+   "paramsSource": "doc",
+   "businessParams": [
+    "order_guide"
+   ],
+   "catalogArgKeys": [
+    "order_guide"
+   ],
+   "returnFields": [
+    {
+     "field": "template_type",
+     "type": "",
+     "desc": "业务类型，固定为 天盛系统下单流程指引（不带文件名中的日期后缀）"
+    },
+    {
+     "field": "file_name",
+     "type": "",
+     "desc": "指引文件名"
+    },
+    {
+     "field": "file_path",
+     "type": "",
+     "desc": "服务端文件完整路径"
+    },
+    {
+     "field": "file_size",
+     "type": "",
+     "desc": "文件大小（字节）"
+    },
+    {
+     "field": "content_type",
+     "type": "",
+     "desc": "MIME 类型（如 application/pdf）"
+    },
+    {
+     "field": "encoding",
+     "type": "",
+     "desc": "固定 base64"
+    },
+    {
+     "field": "file_content",
+     "type": "",
+     "desc": "文件内容（base64），解码后即为原始文件"
+    },
+    {
+     "field": "success",
+     "type": "",
+     "desc": "是否获取成功"
+    },
+    {
+     "field": "msg",
+     "type": "",
+     "desc": "处理结果说明"
+    }
+   ],
+   "sample": null
+  },
+  "templates/pre_check_customer_invoice": {
+   "id": "templates/pre_check_customer_invoice",
+   "service": "templates",
+   "tool": "pre_check_customer_invoice",
+   "kind": "text",
+   "name": "预检客户下单发票（需要 Excel base64）",
+   "purpose": "# 系统下单模板 MCP 接口文档",
+   "docSection": "",
+   "docFile": "系统下单模板、下单指引__接口文档.md",
+   "params": [
+    {
+     "name": "file_content",
+     "type": "string",
+     "required": "是",
+     "desc": "下单模板 Excel 的 Base64 编码内容"
+    }
+   ],
+   "paramsSource": "doc",
+   "businessParams": [
+    "file_content"
+   ],
+   "catalogArgKeys": [
+    "file_content"
+   ],
+   "returnFields": [
+    {
+     "field": "template_type",
+     "type": "",
+     "desc": "业务类型，固定为 天盛系统下单流程指引（不带文件名中的日期后缀）"
+    },
+    {
+     "field": "file_name",
+     "type": "",
+     "desc": "指引文件名"
+    },
+    {
+     "field": "file_path",
+     "type": "",
+     "desc": "服务端文件完整路径"
+    },
+    {
+     "field": "file_size",
+     "type": "",
+     "desc": "文件大小（字节）"
+    },
+    {
+     "field": "content_type",
+     "type": "",
+     "desc": "MIME 类型（如 application/pdf）"
+    },
+    {
+     "field": "encoding",
+     "type": "",
+     "desc": "固定 base64"
+    },
+    {
+     "field": "file_content",
+     "type": "",
+     "desc": "文件内容（base64），解码后即为原始文件"
+    },
+    {
+     "field": "success",
+     "type": "",
+     "desc": "是否获取成功"
+    },
+    {
+     "field": "msg",
+     "type": "",
+     "desc": "处理结果说明"
+    }
+   ],
+   "sample": null
+  },
+  "customs/get_customs_documents": {
+   "id": "customs/get_customs_documents",
+   "service": "customs",
+   "tool": "get_customs_documents",
+   "kind": "file",
+   "name": "下报关资料包（压缩包）与报关流程文本",
+   "purpose": "# 报关资料 MCP 接口文档",
+   "docSection": "",
+   "docFile": "报关流程资料、报关进度__接口文档.md",
+   "params": [],
+   "paramsSource": "catalog",
+   "businessParams": [],
+   "catalogArgKeys": [],
+   "returnFields": [
+    {
+     "field": "compress_package",
+     "type": "",
+     "desc": "第一部分：报关资料准备压缩包（对象）"
+    },
+    {
+     "field": "process_text",
+     "type": "",
+     "desc": "第二部分：报关流程说明文字（对象）"
+    }
+   ],
+   "sample": null
+  },
+  "customs/get_customs_documents_list": {
+   "id": "customs/get_customs_documents_list",
+   "service": "customs",
+   "tool": "get_customs_documents_list",
+   "kind": "list",
+   "name": "列报关资料清单（有哪些资料、多大）",
+   "purpose": "# 报关资料 MCP 接口文档",
+   "docSection": "",
+   "docFile": "报关流程资料、报关进度__接口文档.md",
+   "params": [],
+   "paramsSource": "catalog",
+   "businessParams": [],
+   "catalogArgKeys": [],
+   "returnFields": [
+    {
+     "field": "compress_package",
+     "type": "",
+     "desc": "第一部分：报关资料准备压缩包（对象）"
+    },
+    {
+     "field": "process_text",
+     "type": "",
+     "desc": "第二部分：报关流程说明文字（对象）"
+    }
+   ],
+   "sample": null
+  },
+  "customs/get_customs_information": {
+   "id": "customs/get_customs_information",
+   "service": "customs",
+   "tool": "get_customs_information",
+   "kind": "text",
+   "name": "查某票报关件信息（状态、运单、操作日志）",
+   "purpose": "# 报关资料 MCP 接口文档",
+   "docSection": "",
+   "docFile": "报关流程资料、报关进度__接口文档.md",
+   "params": [
+    {
+     "name": "wayBillNoList",
+     "type": "",
+     "required": "",
+     "desc": "运单号，多个用逗号"
+    },
+    {
+     "name": "customerNoList",
+     "type": "",
+     "required": "",
+     "desc": "客户单号"
+    },
+    {
+     "name": "customerNickName",
+     "type": "",
+     "required": "",
+     "desc": "客户名称"
+    }
+   ],
+   "paramsSource": "catalog",
+   "businessParams": [
+    "customerNickName",
+    "wayBillNoList",
+    "customerNoList",
+    "pageNum",
+    "pageSize"
+   ],
+   "catalogArgKeys": [
+    "wayBillNoList",
+    "customerNoList",
+    "customerNickName"
+   ],
+   "returnFields": [
+    {
+     "field": "compress_package",
+     "type": "",
+     "desc": "第一部分：报关资料准备压缩包（对象）"
+    },
+    {
+     "field": "process_text",
+     "type": "",
+     "desc": "第二部分：报关流程说明文字（对象）"
+    }
+   ],
+   "sample": null
+  },
+  "label/wayBillNo": {
+   "id": "label/wayBillNo",
+   "service": "label",
+   "tool": "wayBillNo",
+   "kind": "text",
+   "name": "按运单号查报关状态与「单独报关」标识",
+   "purpose": "# 报关标识 MCP 接口文档",
+   "docSection": "",
+   "docFile": "报关标识查询__接口文档.md",
+   "params": [
+    {
+     "name": "wayBillNoList",
+     "type": "string",
+     "required": "是",
+     "desc": "运单号，多个用逗号 , / 中文逗号 ， / 空格 / 制表符 / 分号 ; 分隔（可混用），如 TS26110417978,TS26110425242 或 TS26110417978 TS26110425242"
+    }
+   ],
+   "paramsSource": "doc",
+   "businessParams": [
+    "wayBillNoList"
+   ],
+   "catalogArgKeys": [
+    "wayBillNoList"
+   ],
+   "returnFields": [
+    {
+     "field": "internalCustomsNo",
+     "type": "string",
+     "desc": "内部报关单号，一条信息的唯一标识"
+    },
+    {
+     "field": "customsStatusName",
+     "type": "string",
+     "desc": "报关状态中文名称（状态码已转换为中文，见下表）"
+    },
+    {
+     "field": "wayBillNoList",
+     "type": "array",
+     "desc": "该报关件下的全部运单号（已去重）"
+    },
+    {
+     "field": "wayBillIdentityClassList",
+     "type": "object",
+     "desc": "运单号 → 报关标识：有「单独报关」标识时为 \"单独报关\"，没有则为空字符串 \"\""
+    }
+   ],
+   "sample": null
+  },
+  "label/ladingBillNo_pickingTime": {
+   "id": "label/ladingBillNo_pickingTime",
+   "service": "label",
+   "tool": "ladingBillNo_pickingTime",
+   "kind": "list",
+   "name": "按提单号＋拣货时间查报关标识",
+   "purpose": "# 报关标识 MCP 接口文档",
+   "docSection": "",
+   "docFile": "报关标识查询__接口文档.md",
+   "params": [
+    {
+     "name": "wayBillNoList",
+     "type": "string",
+     "required": "是",
+     "desc": "运单号，多个用逗号 , / 中文逗号 ， / 空格 / 制表符 / 分号 ; 分隔（可混用），如 TS26110417978,TS26110425242 或 TS26110417978 TS26110425242"
+    }
+   ],
+   "paramsSource": "doc",
+   "businessParams": [
+    "ladingBillNoList",
+    "pickingStartTime",
+    "pickingEndTime"
+   ],
+   "catalogArgKeys": [
+    "ladingBillNoList",
+    "pickingStartTime",
+    "pickingEndTime"
+   ],
+   "returnFields": [
+    {
+     "field": "internalCustomsNo",
+     "type": "string",
+     "desc": "内部报关单号，一条信息的唯一标识"
+    },
+    {
+     "field": "customsStatusName",
+     "type": "string",
+     "desc": "报关状态中文名称（状态码已转换为中文，见下表）"
+    },
+    {
+     "field": "wayBillNoList",
+     "type": "array",
+     "desc": "该报关件下的全部运单号（已去重）"
+    },
+    {
+     "field": "wayBillIdentityClassList",
+     "type": "object",
+     "desc": "运单号 → 报关标识：有「单独报关」标识时为 \"单独报关\"，没有则为空字符串 \"\""
+    }
+   ],
+   "sample": null
+  },
+  "label/add_label": {
+   "id": "label/add_label",
+   "service": "label",
+   "tool": "add_label",
+   "kind": "write",
+   "name": "给运单加「单独报关」标识",
+   "purpose": "# 报关标识 MCP 接口文档",
+   "docSection": "",
+   "docFile": "报关标识查询__接口文档.md",
+   "params": [
+    {
+     "name": "wayBillNoList",
+     "type": "string",
+     "required": "是",
+     "desc": "运单号，多个用逗号 , / 中文逗号 ， / 空格 / 制表符 / 分号 ; 分隔（可混用），如 TS26110417978,TS26110425242 或 TS26110417978 TS26110425242"
+    }
+   ],
+   "paramsSource": "doc",
+   "businessParams": [
+    "keyWordList"
+   ],
+   "catalogArgKeys": [
+    "keyWordList"
+   ],
+   "returnFields": [
+    {
+     "field": "internalCustomsNo",
+     "type": "string",
+     "desc": "内部报关单号，一条信息的唯一标识"
+    },
+    {
+     "field": "customsStatusName",
+     "type": "string",
+     "desc": "报关状态中文名称（状态码已转换为中文，见下表）"
+    },
+    {
+     "field": "wayBillNoList",
+     "type": "array",
+     "desc": "该报关件下的全部运单号（已去重）"
+    },
+    {
+     "field": "wayBillIdentityClassList",
+     "type": "object",
+     "desc": "运单号 → 报关标识：有「单独报关」标识时为 \"单独报关\"，没有则为空字符串 \"\""
+    }
+   ],
+   "sample": null
+  },
+  "label/remove_label": {
+   "id": "label/remove_label",
+   "service": "label",
+   "tool": "remove_label",
+   "kind": "write",
+   "name": "去掉运单的「单独报关」标识",
+   "purpose": "# 报关标识 MCP 接口文档",
+   "docSection": "",
+   "docFile": "报关标识查询__接口文档.md",
+   "params": [
+    {
+     "name": "wayBillNoList",
+     "type": "string",
+     "required": "是",
+     "desc": "运单号，多个用逗号 , / 中文逗号 ， / 空格 / 制表符 / 分号 ; 分隔（可混用），如 TS26110417978,TS26110425242 或 TS26110417978 TS26110425242"
+    }
+   ],
+   "paramsSource": "doc",
+   "businessParams": [
+    "keyWordList"
+   ],
+   "catalogArgKeys": [
+    "keyWordList"
+   ],
+   "returnFields": [
+    {
+     "field": "internalCustomsNo",
+     "type": "string",
+     "desc": "内部报关单号，一条信息的唯一标识"
+    },
+    {
+     "field": "customsStatusName",
+     "type": "string",
+     "desc": "报关状态中文名称（状态码已转换为中文，见下表）"
+    },
+    {
+     "field": "wayBillNoList",
+     "type": "array",
+     "desc": "该报关件下的全部运单号（已去重）"
+    },
+    {
+     "field": "wayBillIdentityClassList",
+     "type": "object",
+     "desc": "运单号 → 报关标识：有「单独报关」标识时为 \"单独报关\"，没有则为空字符串 \"\""
+    }
+   ],
+   "sample": null
+  },
+  "review/wayBill_keyWordList": {
+   "id": "review/wayBill_keyWordList",
+   "service": "review",
+   "tool": "wayBill_keyWordList",
+   "kind": "text",
+   "name": "按单号查审核标识是否已打",
+   "purpose": "# 运单审核信息查询 MCP 接口文档",
+   "docSection": "",
+   "docFile": "运单审核发票查询__接口文档.md",
+   "params": [
+    {
+     "name": "orderCreateStartTime",
+     "type": "string",
+     "required": "否",
+     "desc": "订单创建开始时间，如 2026-11-05"
+    },
+    {
+     "name": "orderCreateEndTime",
+     "type": "string",
+     "required": "否",
+     "desc": "订单创建结束时间，如 2026-11-06"
+    }
+   ],
+   "paramsSource": "doc",
+   "businessParams": [
+    "keyWordList"
+   ],
+   "catalogArgKeys": [
+    "keyWordList"
+   ],
+   "returnFields": [
+    {
+     "field": "wayBillNo",
+     "type": "string",
+     "desc": "运单号"
+    },
+    {
+     "field": "wayStatusName",
+     "type": "string",
+     "desc": "运单状态中文名称（见状态对照表）"
+    },
+    {
+     "field": "consumerNo",
+     "type": "string",
+     "desc": "客户单号"
+    },
+    {
+     "field": "consumerName",
+     "type": "string",
+     "desc": "客户名称"
+    },
+    {
+     "field": "serviceTypeName",
+     "type": "string",
+     "desc": "服务类型名称"
+    },
+    {
+     "field": "addresseeName",
+     "type": "string",
+     "desc": "收件人"
+    },
+    {
+     "field": "postCode",
+     "type": "string",
+     "desc": "邮编"
+    },
+    {
+     "field": "wayBillIdentityClassList",
+     "type": "array",
+     "desc": "运单标识名称列表，如 [\"已配载\", \"已审核\"]"
+    },
+    {
+     "field": "统计字段",
+     "type": "",
+     "desc": "以下由 getWayBillStatistics 逐单获取"
+    },
+    {
+     "field": "boxCount",
+     "type": "number",
+     "desc": "箱数"
+    },
+    {
+     "field": "customerWeight",
+     "type": "number",
+     "desc": "客户实重"
+    },
+    {
+     "field": "customerVolumeWeight",
+     "type": "number",
+     "desc": "客户材积重"
+    },
+    {
+     "field": "customerVolume",
+     "type": "number",
+     "desc": "客户体积"
+    },
+    {
+     "field": "realWeight",
+     "type": "number",
+     "desc": "收货实重"
+    },
+    {
+     "field": "volumeWeight",
+     "type": "number",
+     "desc": "收货材积重"
+    },
+    {
+     "field": "tollWeightForKg",
+     "type": "number",
+     "desc": "收费重（重量）"
+    },
+    {
+     "field": "tollWeightForVolume",
+     "type": "number",
+     "desc": "收费重（体积）"
+    },
+    {
+     "field": "volume",
+     "type": "number",
+     "desc": "收货体积"
+    }
+   ],
+   "sample": null
+  },
+  "review/wayBill_orderCreateTime": {
+   "id": "review/wayBill_orderCreateTime",
+   "service": "review",
+   "tool": "wayBill_orderCreateTime",
+   "kind": "list",
+   "name": "按下单时间区间查审核情况（会自动按天分段并发查，几天范围要等几十秒到一两分钟）",
+   "purpose": "# 运单审核信息查询 MCP 接口文档",
+   "docSection": "",
+   "docFile": "运单审核发票查询__接口文档.md",
+   "params": [
+    {
+     "name": "orderCreateStartTime",
+     "type": "string",
+     "required": "否",
+     "desc": "订单创建开始时间，如 2026-11-05"
+    },
+    {
+     "name": "orderCreateEndTime",
+     "type": "string",
+     "required": "否",
+     "desc": "订单创建结束时间，如 2026-11-06"
+    }
+   ],
+   "paramsSource": "doc",
+   "businessParams": [
+    "orderCreateStartTime",
+    "orderCreateEndTime"
+   ],
+   "catalogArgKeys": [
+    "orderCreateStartTime",
+    "orderCreateEndTime"
+   ],
+   "returnFields": [
+    {
+     "field": "wayBillNo",
+     "type": "string",
+     "desc": "运单号"
+    },
+    {
+     "field": "wayStatusName",
+     "type": "string",
+     "desc": "运单状态中文名称（见状态对照表）"
+    },
+    {
+     "field": "consumerNo",
+     "type": "string",
+     "desc": "客户单号"
+    },
+    {
+     "field": "consumerName",
+     "type": "string",
+     "desc": "客户名称"
+    },
+    {
+     "field": "serviceTypeName",
+     "type": "string",
+     "desc": "服务类型名称"
+    },
+    {
+     "field": "addresseeName",
+     "type": "string",
+     "desc": "收件人"
+    },
+    {
+     "field": "postCode",
+     "type": "string",
+     "desc": "邮编"
+    },
+    {
+     "field": "wayBillIdentityClassList",
+     "type": "array",
+     "desc": "运单标识名称列表，如 [\"已配载\", \"已审核\"]"
+    },
+    {
+     "field": "统计字段",
+     "type": "",
+     "desc": "以下由 getWayBillStatistics 逐单获取"
+    },
+    {
+     "field": "boxCount",
+     "type": "number",
+     "desc": "箱数"
+    },
+    {
+     "field": "customerWeight",
+     "type": "number",
+     "desc": "客户实重"
+    },
+    {
+     "field": "customerVolumeWeight",
+     "type": "number",
+     "desc": "客户材积重"
+    },
+    {
+     "field": "customerVolume",
+     "type": "number",
+     "desc": "客户体积"
+    },
+    {
+     "field": "realWeight",
+     "type": "number",
+     "desc": "收货实重"
+    },
+    {
+     "field": "volumeWeight",
+     "type": "number",
+     "desc": "收货材积重"
+    },
+    {
+     "field": "tollWeightForKg",
+     "type": "number",
+     "desc": "收费重（重量）"
+    },
+    {
+     "field": "tollWeightForVolume",
+     "type": "number",
+     "desc": "收费重（体积）"
+    },
+    {
+     "field": "volume",
+     "type": "number",
+     "desc": "收货体积"
+    }
+   ],
+   "sample": null
+  },
+  "tracking/get_wayBillRoute": {
+   "id": "tracking/get_wayBillRoute",
+   "service": "tracking",
+   "tool": "get_wayBillRoute",
+   "kind": "text",
+   "name": "查运单轨迹与最新节点",
+   "purpose": "# 运单轨迹与POD查询 MCP 接口文档",
+   "docSection": "",
+   "docFile": "运单轨迹与POD查询__接口文档.md",
+   "params": [
+    {
+     "name": "keyWordList",
+     "type": "string 或 array",
+     "required": "是",
+     "desc": "关键字，多个用逗号 , / 中文逗号 ， / 空格 / 制表符 / 分号 ; 分隔（可混用），可填运单号 / FBA号 / 客户单号"
+    }
+   ],
+   "paramsSource": "doc",
+   "businessParams": [
+    "keyWordList"
+   ],
+   "catalogArgKeys": [
+    "keyWordList"
+   ],
+   "returnFields": [
+    {
+     "field": "code",
+     "type": "int",
+     "desc": "1 成功，0 失败"
+    },
+    {
+     "field": "data",
+     "type": "array",
+     "desc": "业务数据数组（无数据时为 []，参数错误时为 null）"
+    },
+    {
+     "field": "msg",
+     "type": "string",
+     "desc": "提示信息"
+    }
+   ],
+   "sample": null
+  },
+  "tracking/get_POD": {
+   "id": "tracking/get_POD",
+   "service": "tracking",
+   "tool": "get_POD",
+   "kind": "file",
+   "name": "取签收证明 POD/PRO 文件",
+   "purpose": "# 运单轨迹与POD查询 MCP 接口文档",
+   "docSection": "",
+   "docFile": "运单轨迹与POD查询__接口文档.md",
+   "params": [
+    {
+     "name": "keyWordList",
+     "type": "string 或 array",
+     "required": "是",
+     "desc": "关键字，多个用逗号 , / 中文逗号 ， / 空格 / 制表符 / 分号 ; 分隔（可混用），可填运单号 / FBA号 / 客户单号"
+    }
+   ],
+   "paramsSource": "doc",
+   "businessParams": [
+    "keyWordList"
+   ],
+   "catalogArgKeys": [
+    "keyWordList"
+   ],
+   "returnFields": [
+    {
+     "field": "code",
+     "type": "int",
+     "desc": "1 成功，0 失败"
+    },
+    {
+     "field": "data",
+     "type": "array",
+     "desc": "业务数据数组（无数据时为 []，参数错误时为 null）"
+    },
+    {
+     "field": "msg",
+     "type": "string",
+     "desc": "提示信息"
+    }
+   ],
+   "sample": null
+  },
+  "insurance/get_insurance_fee": {
+   "id": "insurance/get_insurance_fee",
+   "service": "insurance",
+   "tool": "get_insurance_fee",
+   "kind": "text",
+   "name": "查运单已发生的保险费金额",
+   "purpose": "# 保价处理-保险费查询 MCP 接口文档",
+   "docSection": "",
+   "docFile": "保价处理-保险费查询__接口文档.md",
+   "params": [
+    {
+     "name": "keyWordList",
+     "type": "string 或 array",
+     "required": "是",
+     "desc": "关键字，多个用逗号 , / 中文逗号 ， / 空格 / 制表符 / 分号 ; 分隔（可混用），可填运单号 / FBA号 / 客户单号，如 TS25100320340,TP10025093000004 或 TS25100320340 TP10025093000004"
+    }
+   ],
+   "paramsSource": "doc",
+   "businessParams": [
+    "keyWordList"
+   ],
+   "catalogArgKeys": [
+    "keyWordList"
+   ],
+   "returnFields": [
+    {
+     "field": "wayBillNo",
+     "type": "string",
+     "desc": "运单号"
+    },
+    {
+     "field": "consumerName",
+     "type": "string",
+     "desc": "客户名称"
+    },
+    {
+     "field": "wayStatus",
+     "type": "string",
+     "desc": "运单状态中文名称（见下表）；为空时返回 \"\""
+    },
+    {
+     "field": "wayBillReceivableList",
+     "type": "array",
+     "desc": "只含「保险费」的费用列表；无保险费时为 []"
+    }
+   ],
+   "sample": null
+  },
+  "courier/get_LabelZip": {
+   "id": "courier/get_LabelZip",
+   "service": "courier",
+   "tool": "get_LabelZip",
+   "kind": "file",
+   "name": "下发快递单标签 zip",
+   "purpose": "# 快递单标签下载 MCP 接口文档",
+   "docSection": "",
+   "docFile": "打印标签__接口文档.md",
+   "params": [
+    {
+     "name": "keyWordList",
+     "type": "string",
+     "required": "是",
+     "desc": "关键字，可填运单号、FBA号、客户单号，多个用逗号 , / 中文逗号 ， / 空格 / 制表符 / 分号 ; 分隔（可混用）"
+    }
+   ],
+   "paramsSource": "doc",
+   "businessParams": [
+    "keyWordList"
+   ],
+   "catalogArgKeys": [
+    "keyWordList"
+   ],
+   "returnFields": [
+    {
+     "field": "file_name",
+     "type": "string",
+     "desc": "文件名：get_LabelZip 固定 快递单标签.zip；get_printBillTab 固定 系统标签.zip"
+    },
+    {
+     "field": "file_content",
+     "type": "string",
+     "desc": "文件内容（base64 编码），解码后即为压缩包"
+    },
+    {
+     "field": "file_size",
+     "type": "number",
+     "desc": "文件大小（字节），与解码后的长度一致"
+    },
+    {
+     "field": "encoding",
+     "type": "string",
+     "desc": "固定 base64"
+    },
+    {
+     "field": "wayBillIdCount",
+     "type": "number",
+     "desc": "本次下载涉及的运单数量"
+    },
+    {
+     "field": "downloadType",
+     "type": "string",
+     "desc": "下载方式：direct（接口直接返回链接）/ task（走后台上传任务）"
+    }
+   ],
+   "sample": null
+  },
+  "courier/get_printBillTab": {
+   "id": "courier/get_printBillTab",
+   "service": "courier",
+   "tool": "get_printBillTab",
+   "kind": "file",
+   "name": "下发系统标签 zip",
+   "purpose": "# 快递单标签下载 MCP 接口文档",
+   "docSection": "",
+   "docFile": "打印标签__接口文档.md",
+   "params": [
+    {
+     "name": "keyWordList",
+     "type": "string",
+     "required": "是",
+     "desc": "关键字，可填运单号、FBA号、客户单号，多个用逗号 , / 中文逗号 ， / 空格 / 制表符 / 分号 ; 分隔（可混用）"
+    }
+   ],
+   "paramsSource": "doc",
+   "businessParams": [
+    "keyWordList"
+   ],
+   "catalogArgKeys": [
+    "keyWordList"
+   ],
+   "returnFields": [
+    {
+     "field": "file_name",
+     "type": "string",
+     "desc": "文件名：get_LabelZip 固定 快递单标签.zip；get_printBillTab 固定 系统标签.zip"
+    },
+    {
+     "field": "file_content",
+     "type": "string",
+     "desc": "文件内容（base64 编码），解码后即为压缩包"
+    },
+    {
+     "field": "file_size",
+     "type": "number",
+     "desc": "文件大小（字节），与解码后的长度一致"
+    },
+    {
+     "field": "encoding",
+     "type": "string",
+     "desc": "固定 base64"
+    },
+    {
+     "field": "wayBillIdCount",
+     "type": "number",
+     "desc": "本次下载涉及的运单数量"
+    },
+    {
+     "field": "downloadType",
+     "type": "string",
+     "desc": "下载方式：direct（接口直接返回链接）/ task（走后台上传任务）"
+    }
+   ],
+   "sample": null
+  },
+  "senddata/get_transfer_number": {
+   "id": "senddata/get_transfer_number",
+   "service": "senddata",
+   "tool": "get_transfer_number",
+   "kind": "file",
+   "name": "导出货箱转单号",
+   "purpose": "本服务提供发数据与运单标识增删能力，共 7 个工具 + 1 个健康检查接口：",
+   "docSection": "1、接口介绍",
+   "docFile": "发数据__接口文档.md",
+   "params": [
+    {
+     "name": "keyWordList",
+     "type": "",
+     "required": "",
+     "desc": "运单号/FBA/客户单号"
+    }
+   ],
+   "paramsSource": "catalog",
+   "businessParams": [],
+   "catalogArgKeys": [
+    "keyWordList"
+   ],
+   "returnFields": [],
+   "sample": null
+  },
+  "senddata/get_wayBill_packBox": {
+   "id": "senddata/get_wayBill_packBox",
+   "service": "senddata",
+   "tool": "get_wayBill_packBox",
+   "kind": "file",
+   "name": "导出货箱明细",
+   "purpose": "本服务提供发数据与运单标识增删能力，共 7 个工具 + 1 个健康检查接口：",
+   "docSection": "1、接口介绍",
+   "docFile": "发数据__接口文档.md",
+   "params": [
+    {
+     "name": "keyWordList",
+     "type": "",
+     "required": "",
+     "desc": "运单号/FBA/客户单号"
+    }
+   ],
+   "paramsSource": "catalog",
+   "businessParams": [],
+   "catalogArgKeys": [
+    "keyWordList"
+   ],
+   "returnFields": [],
+   "sample": null
+  },
+  "senddata/get_wayBill_service_side": {
+   "id": "senddata/get_wayBill_service_side",
+   "service": "senddata",
+   "tool": "get_wayBill_service_side",
+   "kind": "file",
+   "name": "导出服务方信息",
+   "purpose": "FastMCP 客户端",
+   "docSection": "2.1 get_wayBill_service_side（导出运单数据）",
+   "docFile": "发数据__接口文档.md",
+   "params": [
+    {
+     "name": "keyWordList",
+     "type": "",
+     "required": "",
+     "desc": "运单号/FBA/客户单号"
+    }
+   ],
+   "paramsSource": "catalog",
+   "businessParams": [],
+   "catalogArgKeys": [
+    "keyWordList"
+   ],
+   "returnFields": [],
+   "sample": null
+  },
+  "senddata/get_wayBill_transfer_number": {
+   "id": "senddata/get_wayBill_transfer_number",
+   "service": "senddata",
+   "tool": "get_wayBill_transfer_number",
+   "kind": "file",
+   "name": "导出转单号",
+   "purpose": "本服务提供发数据与运单标识增删能力，共 7 个工具 + 1 个健康检查接口：",
+   "docSection": "1、接口介绍",
+   "docFile": "发数据__接口文档.md",
+   "params": [
+    {
+     "name": "keyWordList",
+     "type": "",
+     "required": "",
+     "desc": "运单号/FBA/客户单号"
+    }
+   ],
+   "paramsSource": "catalog",
+   "businessParams": [],
+   "catalogArgKeys": [
+    "keyWordList"
+   ],
+   "returnFields": [],
+   "sample": null
+  },
+  "senddata/get_cost_label": {
+   "id": "senddata/get_cost_label",
+   "service": "senddata",
+   "tool": "get_cost_label",
+   "kind": "text",
+   "name": "查成本标签与财务流水状态",
+   "purpose": "对应脚本：download_cost_label.py",
+   "docSection": "1.3 get_cost_label（所有标签 + 财务流水状态）",
+   "docFile": "发数据__接口文档.md",
+   "params": [
+    {
+     "name": "keyWordList / consumerName / serviceType / pickingStartTime / pickingEndTime",
+     "type": "—",
+     "required": "至少传一个",
+     "desc": "同 1.1"
+    }
+   ],
+   "paramsSource": "doc",
+   "businessParams": [],
+   "catalogArgKeys": [
+    "keyWordList"
+   ],
+   "returnFields": [
+    {
+     "field": "wayBillNo",
+     "type": "string",
+     "desc": "运单号"
+    },
+    {
+     "field": "wayStatusName",
+     "type": "string",
+     "desc": "运单状态中文名"
+    },
+    {
+     "field": "consumerName",
+     "type": "string",
+     "desc": "客户名称"
+    },
+    {
+     "field": "serviceTypeName",
+     "type": "string",
+     "desc": "服务名称"
+    },
+    {
+     "field": "pickingTime",
+     "type": "string",
+     "desc": "拣货时间"
+    },
+    {
+     "field": "realWeight",
+     "type": "number",
+     "desc": "实重"
+    },
+    {
+     "field": "pickVolumeWeight",
+     "type": "number",
+     "desc": "拣货材重"
+    },
+    {
+     "field": "wayBillIdentityClassList",
+     "type": "array",
+     "desc": "运单标识名称列表"
+    },
+    {
+     "field": "financialTransactionStatus",
+     "type": "boolean",
+     "desc": "是否已进入财务流水状态"
+    }
+   ],
+   "sample": "{\n  \"code\": 1,\n  \"msg\": \"获取成功，共 3 条运单信息\",\n  \"data\": [\n    {\n      \"wayBillNo\": \"TS26110750571\",\n      \"wayStatusName\": \"已签收\",\n      \"consumerName\": \"麦诗\",\n      \"serviceTypeName\": \"空运天翼提\",\n      \"pickingTime\": \"2026-11-07 23:58:07\",\n      \"realWeight\": 14.45,\n      \"pickVolumeWeight\": 13.72,\n      \"wayBillIdentityClassList\": [\"单独报关\", \"已配载\", \"已审核\"],\n      \"financialTransactionStatus\": true\n    }\n  ]\n}"
+  },
+  "senddata/add_label": {
+   "id": "senddata/add_label",
+   "service": "senddata",
+   "tool": "add_label",
+   "kind": "write",
+   "name": "加「配载转快递派」标识",
+   "purpose": "返回结构：",
+   "docSection": "1.4 标识类工具（add_label / remove_label）",
+   "docFile": "发数据__接口文档.md",
+   "params": [
+    {
+     "name": "keyWordList",
+     "type": "string",
+     "required": "是",
+     "desc": "关键字，可填运单号 / FBA号 / 客户单号"
+    }
+   ],
+   "paramsSource": "doc",
+   "businessParams": [
+    "keyWordList"
+   ],
+   "catalogArgKeys": [
+    "keyWordList"
+   ],
+   "returnFields": [
+    {
+     "field": "wayBillNo",
+     "type": "string",
+     "desc": "运单号"
+    },
+    {
+     "field": "wayStatusName",
+     "type": "string",
+     "desc": "运单状态（中文），如 已下单 / 已收货 / 调度中 / 在途 / 已签收 / 退件 / 已取消"
+    },
+    {
+     "field": "consumerName",
+     "type": "string",
+     "desc": "客户名称"
+    },
+    {
+     "field": "serviceTypeName",
+     "type": "string",
+     "desc": "服务名称"
+    },
+    {
+     "field": "pickingTime",
+     "type": "string",
+     "desc": "拣货时间，如 2026-09-24 16:41:22"
+    },
+    {
+     "field": "add_success",
+     "type": "boolean",
+     "desc": "add_label 返回：是否添加成功"
+    },
+    {
+     "field": "remove_success",
+     "type": "boolean",
+     "desc": "remove_label 返回：是否移除成功"
+    },
+    {
+     "field": "financialTransactionStatus",
+     "type": "boolean",
+     "desc": "是否已进入财务流水状态"
+    }
+   ],
+   "sample": "{\n  \"code\": 1,\n  \"msg\": \"添加成功，共处理 3 个运单，成功 3 个\",\n  \"data\": [\n    {\n      \"wayBillNo\": \"TS26092494521\",\n      \"wayStatusName\": \"已收货\",\n      \"consumerName\": \"测试账户\",\n      \"serviceTypeName\": \"空运天翼提\",\n      \"pickingTime\": \"2026-09-24 16:41:22\",\n      \"add_success\": true,\n      \"financialTransactionStatus\": false\n    },\n    {\n      \"wayBillNo\": \"TS26092420992\",\n      \"wayStatusName\": \"已收货\",\n      \"consumerName\": \"测试账户\",\n      \"serviceTypeName\": \"海运盛森达Pro\",\n      \"pickingTime\": \"2026-09-24 14:53:12\",\n      \"add_success\": true,\n      \"financialTransactionStatus\": false\n    }\n  ]\n}"
+  },
+  "senddata/remove_label": {
+   "id": "senddata/remove_label",
+   "service": "senddata",
+   "tool": "remove_label",
+   "kind": "write",
+   "name": "去掉「配载转快递派」标识",
+   "purpose": "返回结构：",
+   "docSection": "1.4 标识类工具（add_label / remove_label）",
+   "docFile": "发数据__接口文档.md",
+   "params": [
+    {
+     "name": "keyWordList",
+     "type": "string",
+     "required": "是",
+     "desc": "关键字，可填运单号 / FBA号 / 客户单号"
+    }
+   ],
+   "paramsSource": "doc",
+   "businessParams": [
+    "keyWordList"
+   ],
+   "catalogArgKeys": [
+    "keyWordList"
+   ],
+   "returnFields": [
+    {
+     "field": "wayBillNo",
+     "type": "string",
+     "desc": "运单号"
+    },
+    {
+     "field": "wayStatusName",
+     "type": "string",
+     "desc": "运单状态（中文），如 已下单 / 已收货 / 调度中 / 在途 / 已签收 / 退件 / 已取消"
+    },
+    {
+     "field": "consumerName",
+     "type": "string",
+     "desc": "客户名称"
+    },
+    {
+     "field": "serviceTypeName",
+     "type": "string",
+     "desc": "服务名称"
+    },
+    {
+     "field": "pickingTime",
+     "type": "string",
+     "desc": "拣货时间，如 2026-09-24 16:41:22"
+    },
+    {
+     "field": "add_success",
+     "type": "boolean",
+     "desc": "add_label 返回：是否添加成功"
+    },
+    {
+     "field": "remove_success",
+     "type": "boolean",
+     "desc": "remove_label 返回：是否移除成功"
+    },
+    {
+     "field": "financialTransactionStatus",
+     "type": "boolean",
+     "desc": "是否已进入财务流水状态"
+    }
+   ],
+   "sample": "{\n  \"code\": 1,\n  \"msg\": \"移除成功，共处理 3 个运单，成功 3 个\",\n  \"data\": [\n    {\n      \"wayBillNo\": \"TS26092494521\",\n      \"wayStatusName\": \"已收货\",\n      \"consumerName\": \"测试账户\",\n      \"serviceTypeName\": \"空运天翼提\",\n      \"pickingTime\": \"2026-09-24 16:41:22\",\n      \"remove_success\": true,\n      \"financialTransactionStatus\": false\n    }\n  ]\n}"
+  },
+  "basicfee/remove_label": {
+   "id": "basicfee/remove_label",
+   "service": "basicfee",
+   "tool": "remove_label",
+   "kind": "write",
+   "name": "去掉运单「超品名」标识",
+   "purpose": "对应脚本：Download_system/remove_label.py",
+   "docSection": "1.1 remove_label（移除「超品名」标识）",
+   "docFile": "基础费用__接口文档.md",
+   "params": [
+    {
+     "name": "keyWordList",
+     "type": "string",
+     "required": "是",
+     "desc": "关键字，可填运单号、FBA号、客户单号"
+    }
+   ],
+   "paramsSource": "doc",
+   "businessParams": [
+    "keyWordList"
+   ],
+   "catalogArgKeys": [
+    "keyWordList"
+   ],
+   "returnFields": [
+    {
+     "field": "wayBillNo",
+     "type": "string",
+     "desc": "运单号"
+    },
+    {
+     "field": "wayStatusName",
+     "type": "string",
+     "desc": "运单状态（中文），如 已下单 / 已收货 / 调度中 / 在途 / 已签收 / 退件 / 已取消"
+    },
+    {
+     "field": "consumerName",
+     "type": "string",
+     "desc": "客户名称"
+    },
+    {
+     "field": "serviceTypeName",
+     "type": "string",
+     "desc": "服务名称"
+    },
+    {
+     "field": "pickingTime",
+     "type": "string",
+     "desc": "拣货时间"
+    },
+    {
+     "field": "remove_success",
+     "type": "boolean",
+     "desc": "是否移除成功"
+    },
+    {
+     "field": "financialTransactionStatus",
+     "type": "boolean",
+     "desc": "是否已进入财务流水状态（操作日志含「批量-审计新建」即为 true）"
+    }
+   ],
+   "sample": "{\n  \"code\": 1,\n  \"msg\": \"移除成功，共处理 2 个运单，成功 2 个\",\n  \"data\": [\n    {\n      \"wayBillNo\": \"TS26092494521\",\n      \"wayStatusName\": \"已收货\",\n      \"consumerName\": \"测试账户\",\n      \"serviceTypeName\": \"空运天翼提\",\n      \"pickingTime\": \"2026-09-24 16:41:22\",\n      \"remove_success\": true,\n      \"financialTransactionStatus\": false\n    },\n    {\n      \"wayBillNo\": \"TS26092479034\",\n      \"wayStatusName\": \"已收货\",\n      \"consumerName\": \"测试账户\",\n      \"serviceTypeName\": \"空运天翼提\",\n      \"pickingTime\": \"2026-09-24 16:22:57\",\n      \"remove_success\": true,\n      \"financialTransactionStatus\": false\n    }\n  ]\n}"
+  },
+  "basicfee/add_internal_note": {
+   "id": "basicfee/add_internal_note",
+   "service": "basicfee",
+   "tool": "add_internal_note",
+   "kind": "write",
+   "name": "给运单批量加内部备注",
+   "purpose": "对应脚本：Download_system/add_internal_note.py",
+   "docSection": "1.2 add_internal_note（批量添加内部备注）",
+   "docFile": "基础费用__接口文档.md",
+   "params": [
+    {
+     "name": "keyWordList",
+     "type": "string",
+     "required": "是",
+     "desc": "关键字，可填运单号、FBA号、客户单号"
+    },
+    {
+     "name": "innerRemark",
+     "type": "string",
+     "required": "是",
+     "desc": "要写入的内部备注内容"
+    }
+   ],
+   "paramsSource": "doc",
+   "businessParams": [
+    "keyWordList",
+    "innerRemark"
+   ],
+   "catalogArgKeys": [
+    "keyWordList",
+    "innerRemark"
+   ],
+   "returnFields": [
+    {
+     "field": "wayBillNo",
+     "type": "string",
+     "desc": "运单号"
+    },
+    {
+     "field": "wayStatusName",
+     "type": "string",
+     "desc": "运单状态（中文）"
+    },
+    {
+     "field": "consumerName",
+     "type": "string",
+     "desc": "客户名称"
+    },
+    {
+     "field": "serviceTypeName",
+     "type": "string",
+     "desc": "服务名称"
+    },
+    {
+     "field": "pickingTime",
+     "type": "string",
+     "desc": "拣货时间"
+    },
+    {
+     "field": "add_success",
+     "type": "boolean",
+     "desc": "是否添加成功"
+    },
+    {
+     "field": "financialTransactionStatus",
+     "type": "boolean",
+     "desc": "是否已进入财务流水状态"
+    }
+   ],
+   "sample": "{\n  \"code\": 1,\n  \"msg\": \"添加成功，共处理 2 个运单，成功 2 个\",\n  \"data\": [\n    {\n      \"wayBillNo\": \"TS26092494521\",\n      \"wayStatusName\": \"已收货\",\n      \"consumerName\": \"测试账户\",\n      \"serviceTypeName\": \"空运天翼提\",\n      \"pickingTime\": \"2026-09-24 16:41:22\",\n      \"add_success\": true,\n      \"financialTransactionStatus\": false\n    }\n  ]\n}"
+  },
+  "basicfee/check_labeling_fee": {
+   "id": "basicfee/check_labeling_fee",
+   "service": "basicfee",
+   "tool": "check_labeling_fee",
+   "kind": "text",
+   "name": "查运单贴标费明细",
+   "purpose": "对应脚本：Download_system/check _labeling_fee.py",
+   "docSection": "1.3 check_labeling_fee（查询「贴标费」）",
+   "docFile": "基础费用__接口文档.md",
+   "params": [
+    {
+     "name": "keyWordList",
+     "type": "string",
+     "required": "是",
+     "desc": "关键字，可填运单号、FBA号、客户单号，一次最多 400 个，超过自动分批并发查询"
+    }
+   ],
+   "paramsSource": "doc",
+   "businessParams": [
+    "keyWordList"
+   ],
+   "catalogArgKeys": [
+    "keyWordList"
+   ],
+   "returnFields": [
+    {
+     "field": "wayBillNo",
+     "type": "string",
+     "desc": "运单号"
+    },
+    {
+     "field": "consumerName",
+     "type": "string",
+     "desc": "客户名称"
+    },
+    {
+     "field": "wayStatus",
+     "type": "string",
+     "desc": "运单状态（中文）"
+    },
+    {
+     "field": "wayBillReceivableList",
+     "type": "array",
+     "desc": "贴标费明细，没有贴标费时为空数组 []"
+    }
+   ],
+   "sample": "{\n  \"code\": 1,\n  \"msg\": \"获取成功，共 2 条运单信息\",\n  \"data\": [\n    {\n      \"wayBillNo\": \"TS26092494521\",\n      \"consumerName\": \"测试账户\",\n      \"wayStatus\": \"已收货\",\n      \"wayBillReceivableList\": [\n        {\n          \"currentBusTime\": \"2026-09-24 16:41:22\",\n          \"categoryName\": \"贴标费\",\n          \"currencyName\": \"人民币\",\n          \"accountUnitName\": \"箱\",\n          \"feeUnit\": 0.5,\n          \"categoryTotalFee\": 2.5,\n          \"descs\": null\n        }\n      ]\n    },\n    {\n      \"wayBillNo\": \"TS26092479034\",\n      \"consumerName\": \"测试账户\",\n      \"wayStatus\": \"已收货\",\n      \"wayBillReceivableList\": []\n    }\n  ]\n}"
+  },
+  "customsreturn/check_customs_declaration": {
+   "id": "customsreturn/check_customs_declaration",
+   "service": "customsreturn",
+   "tool": "check_customs_declaration",
+   "kind": "text",
+   "name": "查报关件摘要（是否已回传）",
+   "purpose": "对应脚本：Download_system/check_customs_declaration.py",
+   "docSection": "1.2 check_customs_declaration（查询报关件）",
+   "docFile": "报关回传__接口文档.md",
+   "params": [
+    {
+     "name": "wayBillNo",
+     "type": "",
+     "required": "",
+     "desc": "运单号"
+    },
+    {
+     "name": "internalCustomsNo",
+     "type": "",
+     "required": "",
+     "desc": "内部报关单号"
+    }
+   ],
+   "paramsSource": "catalog",
+   "businessParams": [],
+   "catalogArgKeys": [
+    "wayBillNo",
+    "internalCustomsNo"
+   ],
+   "returnFields": [
+    {
+     "field": "internalCustomsNo",
+     "type": "string",
+     "desc": "内部报关单号"
+    },
+    {
+     "field": "wayBillNoList",
+     "type": "array",
+     "desc": "运单号列表"
+    },
+    {
+     "field": "customerName",
+     "type": "string",
+     "desc": "客户名称"
+    },
+    {
+     "field": "consumerNos",
+     "type": "array",
+     "desc": "客户单号列表"
+    },
+    {
+     "field": "serviceTypeNameList",
+     "type": "array",
+     "desc": "服务名称列表"
+    },
+    {
+     "field": "customsDeclareNameList",
+     "type": "array",
+     "desc": "报关方式列表（如 9710 / 9810）"
+    },
+    {
+     "field": "customsStatusName",
+     "type": "string",
+     "desc": "报关状态（中文）"
+    },
+    {
+     "field": "forecastPlanName",
+     "type": "string",
+     "desc": "预报计划名称，如 2026-45周(11-02~11-08)，未排期时为 \"\""
+    }
+   ],
+   "sample": "{\n  \"code\": 1,\n  \"msg\": \"获取成功，共 1 条报关件信息\",\n  \"data\": [\n    {\n      \"internalCustomsNo\": \"18P-PTUO1K\",\n      \"wayBillNoList\": [\n        \"TS26110236371\",\n        \"TS26110287262\",\n        \"TS26110253423\",\n        \"TS26110356302\",\n        \"TS26110656265\"\n      ],\n      \"customerName\": \"广州沃芙\",\n      \"consumerNos\": [\n        \"FBA19VWXYJRQ\",\n        \"FBA19VWWKYCG\",\n        \"FBA19VWYX7XV\",\n        \"FBA19VZ22F44\",\n        \"4358451WFB\"\n      ],\n      \"serviceTypeNameList\": [\"海运盛速提\"],\n      \"customsDeclareNameList\": [\"9710\"],\n      \"customsStatusName\": \"报关安排中\",\n      \"forecastPlanName\": \"2026-45周(11-02~11-08)\"\n    }\n  ]\n}"
+  },
+  "customsreturn/download_attachment": {
+   "id": "customsreturn/download_attachment",
+   "service": "customsreturn",
+   "tool": "download_attachment",
+   "kind": "file",
+   "name": "下载报关底单/提单附件",
+   "purpose": "对应脚本：Download_system/download_attachment.py",
+   "docSection": "1.3 download_attachment（下载附件）",
+   "docFile": "报关回传__接口文档.md",
+   "params": [
+    {
+     "name": "wayBillNo",
+     "type": "",
+     "required": "",
+     "desc": "运单号"
+    },
+    {
+     "name": "internalCustomsNo",
+     "type": "",
+     "required": "",
+     "desc": "内部报关单号"
+    }
+   ],
+   "paramsSource": "catalog",
+   "businessParams": [],
+   "catalogArgKeys": [
+    "wayBillNo",
+    "internalCustomsNo"
+   ],
+   "returnFields": [
+    {
+     "field": "file_name",
+     "type": "string",
+     "desc": "文件名。多个分片时自动编号：报关资料_1.zip、报关资料_2.zip…"
+    },
+    {
+     "field": "file_content",
+     "type": "string",
+     "desc": "文件内容（base64 编码），解码后即为 zip 文件"
+    },
+    {
+     "field": "file_size",
+     "type": "number",
+     "desc": "文件大小（字节，原始 zip 大小）"
+    },
+    {
+     "field": "encoding",
+     "type": "string",
+     "desc": "固定 base64"
+    },
+    {
+     "field": "idCount",
+     "type": "number",
+     "desc": "本文件包含的报关件数量"
+    }
+   ],
+   "sample": "{\n  \"code\": 1,\n  \"msg\": \"下载成功，共 1 个文件，合计 2,011,268 字节\",\n  \"data\": [\n    {\n      \"file_name\": \"报关资料.zip\",\n      \"file_content\": \"UEsDBBQACAgIAAAAIQAAAAAAAAAAAAAAAAAIAAAAMjAyNjExMTMvUEsHCA==\",\n      \"file_size\": 2011268,\n      \"encoding\": \"base64\",\n      \"idCount\": 3\n    }\n  ]\n}"
+  },
+  "cancelreturn/check_waybills": {
+   "id": "cancelreturn/check_waybills",
+   "service": "cancelreturn",
+   "tool": "check_waybills",
+   "kind": "text",
+   "name": "查运单是否可取消/已取消",
+   "purpose": "返回 7 个字段：",
+   "docSection": "3.1 check_waybills（查询运单）",
+   "docFile": "取消与退件__接口文档.md",
+   "params": [
+    {
+     "name": "keyWordList",
+     "type": "",
+     "required": "",
+     "desc": "运单号/FBA/客户单号"
+    }
+   ],
+   "paramsSource": "catalog",
+   "businessParams": [],
+   "catalogArgKeys": [
+    "keyWordList"
+   ],
+   "returnFields": [
+    {
+     "field": "wayBillNo",
+     "type": "string",
+     "desc": "运单号"
+    },
+    {
+     "field": "wayStatusName",
+     "type": "string",
+     "desc": "运单状态（中文）"
+    },
+    {
+     "field": "extOrderNoList",
+     "type": "array",
+     "desc": "外部单号列表（FBA号等）"
+    },
+    {
+     "field": "consumerName",
+     "type": "string",
+     "desc": "客户名称"
+    },
+    {
+     "field": "serviceTypeName",
+     "type": "string",
+     "desc": "服务名称"
+    },
+    {
+     "field": "pickingTime",
+     "type": "string",
+     "desc": "拣货时间"
+    },
+    {
+     "field": "orderCreateTime",
+     "type": "string",
+     "desc": "下单时间"
+    }
+   ],
+   "sample": null
+  },
+  "cancelreturn/cancellation_waybills": {
+   "id": "cancelreturn/cancellation_waybills",
+   "service": "cancelreturn",
+   "tool": "cancellation_waybills",
+   "kind": "write",
+   "name": "取消（作废）运单",
+   "purpose": "返回 8 个字段（在查询结果基础上：去掉 pickingTime，新增 2 个）：",
+   "docSection": "3.2 cancellation_waybills（取消运单）",
+   "docFile": "取消与退件__接口文档.md",
+   "params": [
+    {
+     "name": "keyWordList",
+     "type": "",
+     "required": "",
+     "desc": "运单号/FBA/客户单号"
+    }
+   ],
+   "paramsSource": "catalog",
+   "businessParams": [],
+   "catalogArgKeys": [
+    "keyWordList"
+   ],
+   "returnFields": [
+    {
+     "field": "isCancelSuccess",
+     "type": "bool",
+     "desc": "是否取消成功"
+    },
+    {
+     "field": "cancelFailReason",
+     "type": "string",
+     "desc": "取消失败原因（成功时为空字符串）"
+    }
+   ],
+   "sample": null
+  },
+  "cancelreturn/reorder_waybills": {
+   "id": "cancelreturn/reorder_waybills",
+   "service": "cancelreturn",
+   "tool": "reorder_waybills",
+   "kind": "write",
+   "name": "重新下单",
+   "purpose": "返回 8 个字段：",
+   "docSection": "3.3 reorder_waybills（重新下单）",
+   "docFile": "取消与退件__接口文档.md",
+   "params": [
+    {
+     "name": "keyWordList",
+     "type": "",
+     "required": "",
+     "desc": "运单号/FBA/客户单号"
+    }
+   ],
+   "paramsSource": "catalog",
+   "businessParams": [],
+   "catalogArgKeys": [
+    "keyWordList"
+   ],
+   "returnFields": [
+    {
+     "field": "isReorderSuccess",
+     "type": "bool",
+     "desc": "是否重新下单成功"
+    },
+    {
+     "field": "reorderFailReason",
+     "type": "string",
+     "desc": "失败原因（成功时为空字符串）"
+    }
+   ],
+   "sample": null
+  },
+  "cancelreturn/domestic_returned": {
+   "id": "cancelreturn/domestic_returned",
+   "service": "cancelreturn",
+   "tool": "domestic_returned",
+   "kind": "write",
+   "name": "发起国内退件",
+   "purpose": "返回 8 个字段：",
+   "docSection": "3.4 domestic_returned（发起国内退件）",
+   "docFile": "取消与退件__接口文档.md",
+   "params": [
+    {
+     "name": "wayBillNoList",
+     "type": "",
+     "required": "",
+     "desc": "运单号"
+    },
+    {
+     "name": "consumerNo",
+     "type": "",
+     "required": "",
+     "desc": "客户单号/FBA"
+    },
+    {
+     "name": "problemNo",
+     "type": "",
+     "required": "",
+     "desc": "问题件号"
+    },
+    {
+     "name": "consumerName",
+     "type": "",
+     "required": "",
+     "desc": "客户名称"
+    },
+    {
+     "name": "serviceType",
+     "type": "",
+     "required": "",
+     "desc": "渠道"
+    },
+    {
+     "name": "remarks",
+     "type": "",
+     "required": "",
+     "desc": "退件原因"
+    }
+   ],
+   "paramsSource": "catalog",
+   "businessParams": [
+    "remarks"
+   ],
+   "catalogArgKeys": [
+    "wayBillNoList",
+    "consumerNo",
+    "problemNo",
+    "consumerName",
+    "serviceType",
+    "remarks"
+   ],
+   "returnFields": [
+    {
+     "field": "isCreateSuccess",
+     "type": "bool",
+     "desc": "是否创建国内退件成功"
+    },
+    {
+     "field": "createFailReason",
+     "type": "string",
+     "desc": "失败原因（成功时为空字符串）"
+    }
+   ],
+   "sample": null
+  },
+  "cancelreturn/check_domestic_returned": {
+   "id": "cancelreturn/check_domestic_returned",
+   "service": "cancelreturn",
+   "tool": "check_domestic_returned",
+   "kind": "text",
+   "name": "查国内退件记录与进度",
+   "purpose": "返回 9 个字段：",
+   "docSection": "3.5 check_domestic_returned（查询国内退件）",
+   "docFile": "取消与退件__接口文档.md",
+   "params": [
+    {
+     "name": "wayBillNoList",
+     "type": "",
+     "required": "",
+     "desc": "运单号"
+    },
+    {
+     "name": "consumerNo",
+     "type": "",
+     "required": "",
+     "desc": "客户单号/FBA"
+    },
+    {
+     "name": "problemNo",
+     "type": "",
+     "required": "",
+     "desc": "问题件号"
+    },
+    {
+     "name": "consumerName",
+     "type": "",
+     "required": "",
+     "desc": "客户名称"
+    },
+    {
+     "name": "serviceType",
+     "type": "",
+     "required": "",
+     "desc": "渠道"
+    }
+   ],
+   "paramsSource": "catalog",
+   "businessParams": [],
+   "catalogArgKeys": [
+    "wayBillNoList",
+    "consumerNo",
+    "problemNo",
+    "consumerName",
+    "serviceType"
+   ],
+   "returnFields": [
+    {
+     "field": "wayBillNo",
+     "type": "string",
+     "desc": "运单号"
+    },
+    {
+     "field": "problemNo",
+     "type": "string",
+     "desc": "问题件号"
+    },
+    {
+     "field": "consumerNo",
+     "type": "string",
+     "desc": "客户单号"
+    },
+    {
+     "field": "consumerShowName",
+     "type": "string",
+     "desc": "客户名称"
+    },
+    {
+     "field": "serviceTypeName",
+     "type": "string",
+     "desc": "服务名称"
+    },
+    {
+     "field": "domesticReturnStatus",
+     "type": "string",
+     "desc": "国内退件状态（中文）"
+    },
+    {
+     "field": "lastPointRemark",
+     "type": "string",
+     "desc": "最新节点备注"
+    },
+    {
+     "field": "deptName",
+     "type": "string",
+     "desc": "待处理部门"
+    },
+    {
+     "field": "createByTime",
+     "type": "string",
+     "desc": "创建时间"
+    }
+   ],
+   "sample": null
+  },
+  "cancelreturn/domestic_returned_terminate": {
+   "id": "cancelreturn/domestic_returned_terminate",
+   "service": "cancelreturn",
+   "tool": "domestic_returned_terminate",
+   "kind": "write",
+   "name": "终止国内退件",
+   "purpose": "返回 10 个字段（在查询结果基础上去掉 deptName / createByTime，新增 3 个）：",
+   "docSection": "3.6 domestic_returned_terminate（终止国内退件）",
+   "docFile": "取消与退件__接口文档.md",
+   "params": [
+    {
+     "name": "wayBillNoList",
+     "type": "",
+     "required": "",
+     "desc": "运单号"
+    },
+    {
+     "name": "consumerNo",
+     "type": "",
+     "required": "",
+     "desc": "客户单号/FBA"
+    },
+    {
+     "name": "problemNo",
+     "type": "",
+     "required": "",
+     "desc": "问题件号"
+    },
+    {
+     "name": "consumerName",
+     "type": "",
+     "required": "",
+     "desc": "客户名称"
+    },
+    {
+     "name": "serviceType",
+     "type": "",
+     "required": "",
+     "desc": "渠道"
+    },
+    {
+     "name": "remarks",
+     "type": "",
+     "required": "",
+     "desc": "终止原因"
+    }
+   ],
+   "paramsSource": "catalog",
+   "businessParams": [
+    "remarks"
+   ],
+   "catalogArgKeys": [
+    "wayBillNoList",
+    "consumerNo",
+    "problemNo",
+    "consumerName",
+    "serviceType",
+    "remarks"
+   ],
+   "returnFields": [
+    {
+     "field": "remarks",
+     "type": "string",
+     "desc": "本次终止传入的备注（原样回显）"
+    },
+    {
+     "field": "isTerminateSuccess",
+     "type": "bool",
+     "desc": "是否终止成功"
+    },
+    {
+     "field": "terminateFailReason",
+     "type": "string",
+     "desc": "失败原因（成功时为空字符串）"
+    }
+   ],
+   "sample": null
+  },
+  "cargobox/check_labels_remote": {
+   "id": "cargobox/check_labels_remote",
+   "service": "cargobox",
+   "tool": "check_labels_remote",
+   "kind": "text",
+   "name": "查运单标识/是否偏远地址/财务流水",
+   "purpose": "返回 8 个字段：",
+   "docSection": "3.3 check_labels_remote（查询标识 / 偏远 / 财务流水）",
+   "docFile": "货箱与偏远__接口文档.md",
+   "params": [
+    {
+     "name": "keyWordList",
+     "type": "",
+     "required": "",
+     "desc": "运单号/FBA/客户单号"
+    }
+   ],
+   "paramsSource": "catalog",
+   "businessParams": [],
+   "catalogArgKeys": [
+    "keyWordList"
+   ],
+   "returnFields": [
+    {
+     "field": "wayBillIdentityClassList",
+     "type": "array",
+     "desc": "运单标识名称列表（如 [\"单独报关\", \"已审核\"]）"
+    },
+    {
+     "field": "isRemote",
+     "type": "bool",
+     "desc": "是否偏远"
+    },
+    {
+     "field": "financialTransactionStatus",
+     "type": "bool",
+     "desc": "是否已进入财务流水状态"
+    }
+   ],
+   "sample": null
+  },
+  "cargobox/check_cargo_box": {
+   "id": "cargobox/check_cargo_box",
+   "service": "cargobox",
+   "tool": "check_cargo_box",
+   "kind": "text",
+   "name": "查运单装箱明细（几个箱、箱号）",
+   "purpose": "返回 7 个字段：",
+   "docSection": "3.4 check_cargo_box（查询装箱明细）",
+   "docFile": "货箱与偏远__接口文档.md",
+   "params": [
+    {
+     "name": "keyWordList",
+     "type": "",
+     "required": "",
+     "desc": "运单号/FBA/客户单号"
+    }
+   ],
+   "paramsSource": "catalog",
+   "businessParams": [],
+   "catalogArgKeys": [
+    "keyWordList"
+   ],
+   "returnFields": [
+    {
+     "field": "boxQuantity",
+     "type": "number",
+     "desc": "装箱数量"
+    },
+    {
+     "field": "packBoxVoList",
+     "type": "array",
+     "desc": "装箱明细列表"
+    },
+    {
+     "field": "├─ id",
+     "type": "string",
+     "desc": "货箱 id（删除时必需）"
+    },
+    {
+     "field": "├─ wayBillId",
+     "type": "string",
+     "desc": "运单 id（删除时必需）"
+    },
+    {
+     "field": "├─ number",
+     "type": "number",
+     "desc": "序号（按顺序从 1 开始）"
+    },
+    {
+     "field": "├─ packBoxNo",
+     "type": "string",
+     "desc": "箱号"
+    },
+    {
+     "field": "├─ goodsWarehouse",
+     "type": "string",
+     "desc": "货物仓库"
+    },
+    {
+     "field": "└─ boxStatusName",
+     "type": "string",
+     "desc": "箱子状态（中文）"
+    }
+   ],
+   "sample": null
+  },
+  "cargobox/delete_pack_box": {
+   "id": "cargobox/delete_pack_box",
+   "service": "cargobox",
+   "tool": "delete_pack_box",
+   "kind": "write",
+   "name": "删除货箱（少报箱场景）",
+   "purpose": "delete_pack_box 不接收查询条件，而是接收要删除的货箱列表：",
+   "docSection": "1.2 delete_pack_box 专用参数",
+   "docFile": "货箱与偏远__接口文档.md",
+   "params": [
+    {
+     "name": "wayBillNo",
+     "type": "",
+     "required": "否",
+     "desc": "运单号（原样记录）"
+    },
+    {
+     "name": "wayStatusName",
+     "type": "",
+     "required": "否",
+     "desc": "运单状态（原样记录）"
+    },
+    {
+     "name": "extOrderNoList",
+     "type": "",
+     "required": "否",
+     "desc": "外部单号列表（原样记录）"
+    },
+    {
+     "name": "consumerName",
+     "type": "",
+     "required": "否",
+     "desc": "客户名称（原样记录）"
+    },
+    {
+     "name": "serviceTypeName",
+     "type": "",
+     "required": "否",
+     "desc": "服务名称（原样记录）"
+    },
+    {
+     "name": "boxQuantity",
+     "type": "",
+     "required": "否",
+     "desc": "运单原始箱数（删除前总箱数，原样记录）"
+    },
+    {
+     "name": "packBoxVoList",
+     "type": "",
+     "required": "是",
+     "desc": "要删除的货箱数组"
+    },
+    {
+     "name": "├─ id",
+     "type": "",
+     "required": "是",
+     "desc": "货箱 id（删除接口必需）"
+    },
+    {
+     "name": "├─ wayBillId",
+     "type": "",
+     "required": "是",
+     "desc": "运单 id（删除接口必需）"
+    },
+    {
+     "name": "├─ number / packBoxNo / goodsWarehouse / boxStatusName",
+     "type": "",
+     "required": "否",
+     "desc": "仅作记录，接口不使用"
+    }
+   ],
+   "paramsSource": "doc",
+   "businessParams": [
+    "wayBillList"
+   ],
+   "catalogArgKeys": [
+    "wayBillList"
+   ],
+   "returnFields": [
+    {
+     "field": "wayBillNo",
+     "type": "",
+     "desc": "运单号（原样记录）"
+    },
+    {
+     "field": "wayStatusName",
+     "type": "",
+     "desc": "运单状态（原样记录）"
+    },
+    {
+     "field": "extOrderNoList",
+     "type": "",
+     "desc": "外部单号列表（原样记录）"
+    },
+    {
+     "field": "consumerName",
+     "type": "",
+     "desc": "客户名称（原样记录）"
+    },
+    {
+     "field": "serviceTypeName",
+     "type": "",
+     "desc": "服务名称（原样记录）"
+    },
+    {
+     "field": "boxQuantity",
+     "type": "",
+     "desc": "运单原始箱数（删除前总箱数，原样记录）"
+    },
+    {
+     "field": "packBoxVoList",
+     "type": "",
+     "desc": "要删除的货箱数组"
+    },
+    {
+     "field": "├─ id",
+     "type": "",
+     "desc": "货箱 id（删除接口必需）"
+    },
+    {
+     "field": "├─ wayBillId",
+     "type": "",
+     "desc": "运单 id（删除接口必需）"
+    },
+    {
+     "field": "├─ number / packBoxNo / goodsWarehouse / boxStatusName",
+     "type": "",
+     "desc": "仅作记录，接口不使用"
+    }
+   ],
+   "sample": null
+  },
+  "cargobox/add_label": {
+   "id": "cargobox/add_label",
+   "service": "cargobox",
+   "tool": "add_label",
+   "kind": "write",
+   "name": "加「私人地址」标识",
+   "purpose": "返回 8 个字段：",
+   "docSection": "3.1 add_label（添加「私人地址」标识）",
+   "docFile": "货箱与偏远__接口文档.md",
+   "params": [
+    {
+     "name": "keyWordList",
+     "type": "",
+     "required": "",
+     "desc": "运单号/FBA/客户单号"
+    }
+   ],
+   "paramsSource": "catalog",
+   "businessParams": [],
+   "catalogArgKeys": [
+    "keyWordList"
+   ],
+   "returnFields": [
+    {
+     "field": "wayBillNo",
+     "type": "string",
+     "desc": "运单号"
+    },
+    {
+     "field": "wayStatusName",
+     "type": "string",
+     "desc": "运单状态（中文）"
+    },
+    {
+     "field": "consumerName",
+     "type": "string",
+     "desc": "客户名称"
+    },
+    {
+     "field": "serviceTypeName",
+     "type": "string",
+     "desc": "服务名称"
+    },
+    {
+     "field": "pickingTime",
+     "type": "string",
+     "desc": "拣货时间"
+    },
+    {
+     "field": "add_success",
+     "type": "bool",
+     "desc": "是否添加成功"
+    },
+    {
+     "field": "add_fail_reason",
+     "type": "string",
+     "desc": "添加失败原因（成功时为空字符串）"
+    },
+    {
+     "field": "financialTransactionStatus",
+     "type": "bool",
+     "desc": "是否已进入财务流水状态"
+    }
+   ],
+   "sample": null
+  },
+  "cargobox/remove_label": {
+   "id": "cargobox/remove_label",
+   "service": "cargobox",
+   "tool": "remove_label",
+   "kind": "write",
+   "name": "去掉「私人地址」标识",
+   "purpose": "返回 8 个字段（结构同 add_label，只是成功字段不同）：",
+   "docSection": "3.2 remove_label（移除「私人地址」标识）",
+   "docFile": "货箱与偏远__接口文档.md",
+   "params": [
+    {
+     "name": "keyWordList",
+     "type": "",
+     "required": "",
+     "desc": "运单号/FBA/客户单号"
+    }
+   ],
+   "paramsSource": "catalog",
+   "businessParams": [],
+   "catalogArgKeys": [
+    "keyWordList"
+   ],
+   "returnFields": [
+    {
+     "field": "remove_success",
+     "type": "bool",
+     "desc": "是否移除成功"
+    },
+    {
+     "field": "remove_fail_reason",
+     "type": "string",
+     "desc": "移除失败原因（成功时为空字符串）"
+    }
+   ],
+   "sample": null
+  },
+  "basicdeclare/check_basic_information": {
+   "id": "basicdeclare/check_basic_information",
+   "service": "basicdeclare",
+   "tool": "check_basic_information",
+   "kind": "text",
+   "name": "查运单基础信息（收件人/电话/地址）",
+   "purpose": "# 修改基础和申报信息 MCP 接口文档",
+   "docSection": "",
+   "docFile": "修改基础和申报信息__接口文档.md",
+   "params": [
+    {
+     "name": "keyWordList",
+     "type": "string",
+     "required": "至少传一个",
+     "desc": "关键字：运单号 / FBA号 / 客户单号"
+    },
+    {
+     "name": "consumerName",
+     "type": "string",
+     "required": "至少传一个",
+     "desc": "客户名称，如 测试账户"
+    },
+    {
+     "name": "serviceType",
+     "type": "string",
+     "required": "至少传一个",
+     "desc": "服务（渠道），如 空运天翼提"
+    }
+   ],
+   "paramsSource": "doc",
+   "businessParams": [],
+   "catalogArgKeys": [
+    "keyWordList"
+   ],
+   "returnFields": [
+    {
+     "field": "bucketName",
+     "type": "",
+     "desc": "阿里云 OSS bucket 名称（如 ts-tms）"
+    },
+    {
+     "field": "objectKey",
+     "type": "",
+     "desc": "文件在 OSS 的路径，填入申报明细的 goodsImage、goodsImageUrl"
+    },
+    {
+     "field": "fileName",
+     "type": "",
+     "desc": "本地文件原始文件名"
+    },
+    {
+     "field": "fileSize",
+     "type": "",
+     "desc": "本地文件大小（字节）"
+    },
+    {
+     "field": "fileType",
+     "type": "",
+     "desc": "本地文件扩展名（如 .png）"
+    }
+   ],
+   "sample": null
+  },
+  "basicdeclare/check_addr_lib": {
+   "id": "basicdeclare/check_addr_lib",
+   "service": "basicdeclare",
+   "tool": "check_addr_lib",
+   "kind": "text",
+   "name": "查地址库（按地址编码或邮编）",
+   "purpose": "# 修改基础和申报信息 MCP 接口文档",
+   "docSection": "",
+   "docFile": "修改基础和申报信息__接口文档.md",
+   "params": [
+    {
+     "name": "keyWordList",
+     "type": "string",
+     "required": "至少传一个",
+     "desc": "关键字：运单号 / FBA号 / 客户单号"
+    },
+    {
+     "name": "consumerName",
+     "type": "string",
+     "required": "至少传一个",
+     "desc": "客户名称，如 测试账户"
+    },
+    {
+     "name": "serviceType",
+     "type": "string",
+     "required": "至少传一个",
+     "desc": "服务（渠道），如 空运天翼提"
+    }
+   ],
+   "paramsSource": "doc",
+   "businessParams": [
+    "addrCode",
+    "postCode"
+   ],
+   "catalogArgKeys": [
+    "addrCode",
+    "postCode"
+   ],
+   "returnFields": [
+    {
+     "field": "bucketName",
+     "type": "",
+     "desc": "阿里云 OSS bucket 名称（如 ts-tms）"
+    },
+    {
+     "field": "objectKey",
+     "type": "",
+     "desc": "文件在 OSS 的路径，填入申报明细的 goodsImage、goodsImageUrl"
+    },
+    {
+     "field": "fileName",
+     "type": "",
+     "desc": "本地文件原始文件名"
+    },
+    {
+     "field": "fileSize",
+     "type": "",
+     "desc": "本地文件大小（字节）"
+    },
+    {
+     "field": "fileType",
+     "type": "",
+     "desc": "本地文件扩展名（如 .png）"
+    }
+   ],
+   "sample": null
+  },
+  "basicdeclare/check_declare_information": {
+   "id": "basicdeclare/check_declare_information",
+   "service": "basicdeclare",
+   "tool": "check_declare_information",
+   "kind": "text",
+   "name": "查运单申报信息（品名/数量/申报价）",
+   "purpose": "# 修改基础和申报信息 MCP 接口文档",
+   "docSection": "",
+   "docFile": "修改基础和申报信息__接口文档.md",
+   "params": [
+    {
+     "name": "keyWordList",
+     "type": "string",
+     "required": "至少传一个",
+     "desc": "关键字：运单号 / FBA号 / 客户单号"
+    },
+    {
+     "name": "consumerName",
+     "type": "string",
+     "required": "至少传一个",
+     "desc": "客户名称，如 测试账户"
+    },
+    {
+     "name": "serviceType",
+     "type": "string",
+     "required": "至少传一个",
+     "desc": "服务（渠道），如 空运天翼提"
+    }
+   ],
+   "paramsSource": "doc",
+   "businessParams": [],
+   "catalogArgKeys": [
+    "keyWordList"
+   ],
+   "returnFields": [
+    {
+     "field": "bucketName",
+     "type": "",
+     "desc": "阿里云 OSS bucket 名称（如 ts-tms）"
+    },
+    {
+     "field": "objectKey",
+     "type": "",
+     "desc": "文件在 OSS 的路径，填入申报明细的 goodsImage、goodsImageUrl"
+    },
+    {
+     "field": "fileName",
+     "type": "",
+     "desc": "本地文件原始文件名"
+    },
+    {
+     "field": "fileSize",
+     "type": "",
+     "desc": "本地文件大小（字节）"
+    },
+    {
+     "field": "fileType",
+     "type": "",
+     "desc": "本地文件扩展名（如 .png）"
+    }
+   ],
+   "sample": null
+  },
+  "basicdeclare/change_basic_information": {
+   "id": "basicdeclare/change_basic_information",
+   "service": "basicdeclare",
+   "tool": "change_basic_information",
+   "kind": "write",
+   "name": "改运单基础信息（收件人/电话/地址）",
+   "purpose": "# 修改基础和申报信息 MCP 接口文档",
+   "docSection": "",
+   "docFile": "修改基础和申报信息__接口文档.md",
+   "params": [
+    {
+     "name": "keyWordList",
+     "type": "string",
+     "required": "至少传一个",
+     "desc": "关键字：运单号 / FBA号 / 客户单号"
+    },
+    {
+     "name": "consumerName",
+     "type": "string",
+     "required": "至少传一个",
+     "desc": "客户名称，如 测试账户"
+    },
+    {
+     "name": "serviceType",
+     "type": "string",
+     "required": "至少传一个",
+     "desc": "服务（渠道），如 空运天翼提"
+    }
+   ],
+   "paramsSource": "doc",
+   "businessParams": [
+    "wayBillList"
+   ],
+   "catalogArgKeys": [
+    "wayBillList"
+   ],
+   "returnFields": [
+    {
+     "field": "bucketName",
+     "type": "",
+     "desc": "阿里云 OSS bucket 名称（如 ts-tms）"
+    },
+    {
+     "field": "objectKey",
+     "type": "",
+     "desc": "文件在 OSS 的路径，填入申报明细的 goodsImage、goodsImageUrl"
+    },
+    {
+     "field": "fileName",
+     "type": "",
+     "desc": "本地文件原始文件名"
+    },
+    {
+     "field": "fileSize",
+     "type": "",
+     "desc": "本地文件大小（字节）"
+    },
+    {
+     "field": "fileType",
+     "type": "",
+     "desc": "本地文件扩展名（如 .png）"
+    }
+   ],
+   "sample": null
+  },
+  "basicdeclare/change_declare_information": {
+   "id": "basicdeclare/change_declare_information",
+   "service": "basicdeclare",
+   "tool": "change_declare_information",
+   "kind": "write",
+   "name": "改运单申报信息",
+   "purpose": "# 修改基础和申报信息 MCP 接口文档",
+   "docSection": "",
+   "docFile": "修改基础和申报信息__接口文档.md",
+   "params": [
+    {
+     "name": "keyWordList",
+     "type": "string",
+     "required": "至少传一个",
+     "desc": "关键字：运单号 / FBA号 / 客户单号"
+    },
+    {
+     "name": "consumerName",
+     "type": "string",
+     "required": "至少传一个",
+     "desc": "客户名称，如 测试账户"
+    },
+    {
+     "name": "serviceType",
+     "type": "string",
+     "required": "至少传一个",
+     "desc": "服务（渠道），如 空运天翼提"
+    }
+   ],
+   "paramsSource": "doc",
+   "businessParams": [
+    "wayBillList"
+   ],
+   "catalogArgKeys": [
+    "wayBillList"
+   ],
+   "returnFields": [
+    {
+     "field": "bucketName",
+     "type": "",
+     "desc": "阿里云 OSS bucket 名称（如 ts-tms）"
+    },
+    {
+     "field": "objectKey",
+     "type": "",
+     "desc": "文件在 OSS 的路径，填入申报明细的 goodsImage、goodsImageUrl"
+    },
+    {
+     "field": "fileName",
+     "type": "",
+     "desc": "本地文件原始文件名"
+    },
+    {
+     "field": "fileSize",
+     "type": "",
+     "desc": "本地文件大小（字节）"
+    },
+    {
+     "field": "fileType",
+     "type": "",
+     "desc": "本地文件扩展名（如 .png）"
+    }
+   ],
+   "sample": null
+  },
+  "basicdeclare/change_goods_image": {
+   "id": "basicdeclare/change_goods_image",
+   "service": "basicdeclare",
+   "tool": "change_goods_image",
+   "kind": "write",
+   "name": "上传货物图片到 OSS",
+   "purpose": "# 修改基础和申报信息 MCP 接口文档",
+   "docSection": "",
+   "docFile": "修改基础和申报信息__接口文档.md",
+   "params": [
+    {
+     "name": "keyWordList",
+     "type": "string",
+     "required": "至少传一个",
+     "desc": "关键字：运单号 / FBA号 / 客户单号"
+    },
+    {
+     "name": "consumerName",
+     "type": "string",
+     "required": "至少传一个",
+     "desc": "客户名称，如 测试账户"
+    },
+    {
+     "name": "serviceType",
+     "type": "string",
+     "required": "至少传一个",
+     "desc": "服务（渠道），如 空运天翼提"
+    }
+   ],
+   "paramsSource": "doc",
+   "businessParams": [
+    "image_base64"
+   ],
+   "catalogArgKeys": [
+    "image_base64"
+   ],
+   "returnFields": [
+    {
+     "field": "bucketName",
+     "type": "",
+     "desc": "阿里云 OSS bucket 名称（如 ts-tms）"
+    },
+    {
+     "field": "objectKey",
+     "type": "",
+     "desc": "文件在 OSS 的路径，填入申报明细的 goodsImage、goodsImageUrl"
+    },
+    {
+     "field": "fileName",
+     "type": "",
+     "desc": "本地文件原始文件名"
+    },
+    {
+     "field": "fileSize",
+     "type": "",
+     "desc": "本地文件大小（字节）"
+    },
+    {
+     "field": "fileType",
+     "type": "",
+     "desc": "本地文件扩展名（如 .png）"
+    }
+   ],
+   "sample": null
+  }
+ }
+}

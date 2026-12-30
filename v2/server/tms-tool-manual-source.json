@@ -1,0 +1,427 @@
+{
+ "templates": [
+  {
+   "t": "get_template_list",
+   "d": "列出全部下单模板类型与文件名",
+   "k": "list",
+   "a": {}
+  },
+  {
+   "t": "get_template",
+   "d": "按类型下发下单模板文件",
+   "k": "file",
+   "a": {
+    "template_type": "同行版｜海外仓版｜私人地址版｜FBA地址版｜沃尔玛地址版"
+   }
+  },
+  {
+   "t": "get_order_guide_list",
+   "d": "列下单指引文件清单",
+   "k": "list",
+   "a": {}
+  },
+  {
+   "t": "get_order_guide",
+   "d": "下发下单指引 PDF",
+   "k": "file",
+   "a": {
+    "order_guide": "可选，指引名称"
+   }
+  },
+  {
+   "t": "pre_check_customer_invoice",
+   "d": "预检客户下单发票（需要 Excel base64）",
+   "k": "text",
+   "a": {
+    "file_content": "Excel 的 base64"
+   }
+  }
+ ],
+ "customs": [
+  {
+   "t": "get_customs_documents",
+   "d": "下报关资料包（压缩包）与报关流程文本",
+   "k": "file",
+   "a": {}
+  },
+  {
+   "t": "get_customs_documents_list",
+   "d": "列报关资料清单（有哪些资料、多大）",
+   "k": "list",
+   "a": {}
+  },
+  {
+   "t": "get_customs_information",
+   "d": "查某票报关件信息（状态、运单、操作日志）",
+   "k": "text",
+   "a": {
+    "wayBillNoList": "运单号，多个用逗号",
+    "customerNoList": "客户单号",
+    "customerNickName": "客户名称"
+   }
+  }
+ ],
+ "label": [
+  {
+   "t": "wayBillNo",
+   "d": "按运单号查报关状态与「单独报关」标识",
+   "k": "text",
+   "a": {
+    "wayBillNoList": "运单号"
+   }
+  },
+  {
+   "t": "ladingBillNo_pickingTime",
+   "d": "按提单号＋拣货时间查报关标识",
+   "k": "list",
+   "a": {
+    "ladingBillNoList": "提单号",
+    "pickingStartTime": "YYYY-MM-DD",
+    "pickingEndTime": "YYYY-MM-DD"
+   }
+  },
+  {
+   "t": "add_label",
+   "d": "给运单加「单独报关」标识",
+   "k": "write",
+   "a": {
+    "keyWordList": "运单号/FBA/客户单号"
+   }
+  },
+  {
+   "t": "remove_label",
+   "d": "去掉运单的「单独报关」标识",
+   "k": "write",
+   "a": {
+    "keyWordList": "运单号/FBA/客户单号"
+   }
+  }
+ ],
+ "review": [
+  {
+   "t": "wayBill_keyWordList",
+   "d": "按单号查审核标识是否已打",
+   "k": "text",
+   "a": {
+    "keyWordList": "运单号/FBA/客户单号"
+   }
+  },
+  {
+   "t": "wayBill_orderCreateTime",
+   "d": "按下单时间区间查审核情况（会自动按天分段并发查，几天范围要等几十秒到一两分钟）",
+   "k": "list",
+   "a": {
+    "orderCreateStartTime": "YYYY-MM-DD",
+    "orderCreateEndTime": "YYYY-MM-DD（成对传；都不传=查全部）"
+   }
+  }
+ ],
+ "tracking": [
+  {
+   "t": "get_wayBillRoute",
+   "d": "查运单轨迹与最新节点",
+   "k": "text",
+   "a": {
+    "keyWordList": "运单号/FBA/客户单号"
+   }
+  },
+  {
+   "t": "get_POD",
+   "d": "取签收证明 POD/PRO 文件",
+   "k": "file",
+   "a": {
+    "keyWordList": "运单号/FBA/客户单号"
+   }
+  }
+ ],
+ "insurance": [
+  {
+   "t": "get_insurance_fee",
+   "d": "查运单已发生的保险费金额",
+   "k": "text",
+   "a": {
+    "keyWordList": "运单号/FBA/客户单号"
+   }
+  }
+ ],
+ "courier": [
+  {
+   "t": "get_LabelZip",
+   "d": "下发快递单标签 zip",
+   "k": "file",
+   "a": {
+    "keyWordList": "运单号/FBA/客户单号"
+   }
+  },
+  {
+   "t": "get_printBillTab",
+   "d": "下发系统标签 zip",
+   "k": "file",
+   "a": {
+    "keyWordList": "运单号/FBA/客户单号"
+   }
+  }
+ ],
+ "senddata": [
+  {
+   "t": "get_transfer_number",
+   "d": "导出货箱转单号",
+   "k": "file",
+   "a": {
+    "keyWordList": "运单号/FBA/客户单号"
+   }
+  },
+  {
+   "t": "get_wayBill_packBox",
+   "d": "导出货箱明细",
+   "k": "file",
+   "a": {
+    "keyWordList": "运单号/FBA/客户单号"
+   }
+  },
+  {
+   "t": "get_wayBill_service_side",
+   "d": "导出服务方信息",
+   "k": "file",
+   "a": {
+    "keyWordList": "运单号/FBA/客户单号"
+   }
+  },
+  {
+   "t": "get_wayBill_transfer_number",
+   "d": "导出转单号",
+   "k": "file",
+   "a": {
+    "keyWordList": "运单号/FBA/客户单号"
+   }
+  },
+  {
+   "t": "get_cost_label",
+   "d": "查成本标签与财务流水状态",
+   "k": "text",
+   "a": {
+    "keyWordList": "运单号/FBA/客户单号"
+   }
+  },
+  {
+   "t": "add_label",
+   "d": "加「配载转快递派」标识",
+   "k": "write",
+   "a": {
+    "keyWordList": "运单号/FBA/客户单号"
+   }
+  },
+  {
+   "t": "remove_label",
+   "d": "去掉「配载转快递派」标识",
+   "k": "write",
+   "a": {
+    "keyWordList": "运单号/FBA/客户单号"
+   }
+  }
+ ],
+ "basicfee": [
+  {
+   "t": "remove_label",
+   "d": "去掉运单「超品名」标识",
+   "k": "write",
+   "a": {
+    "keyWordList": "运单号/FBA/客户单号"
+   }
+  },
+  {
+   "t": "add_internal_note",
+   "d": "给运单批量加内部备注",
+   "k": "write",
+   "a": {
+    "keyWordList": "运单号/FBA/客户单号",
+    "innerRemark": "备注内容"
+   }
+  },
+  {
+   "t": "check_labeling_fee",
+   "d": "查运单贴标费明细",
+   "k": "text",
+   "a": {
+    "keyWordList": "运单号/FBA/客户单号"
+   }
+  }
+ ],
+ "customsreturn": [
+  {
+   "t": "check_customs_declaration",
+   "d": "查报关件摘要（是否已回传）",
+   "k": "text",
+   "a": {
+    "wayBillNo": "运单号",
+    "internalCustomsNo": "内部报关单号"
+   }
+  },
+  {
+   "t": "download_attachment",
+   "d": "下载报关底单/提单附件",
+   "k": "file",
+   "a": {
+    "wayBillNo": "运单号",
+    "internalCustomsNo": "内部报关单号"
+   }
+  }
+ ],
+ "cancelreturn": [
+  {
+   "t": "check_waybills",
+   "d": "查运单是否可取消/已取消",
+   "k": "text",
+   "a": {
+    "keyWordList": "运单号/FBA/客户单号"
+   }
+  },
+  {
+   "t": "cancellation_waybills",
+   "d": "取消（作废）运单",
+   "k": "write",
+   "a": {
+    "keyWordList": "运单号/FBA/客户单号"
+   }
+  },
+  {
+   "t": "reorder_waybills",
+   "d": "重新下单",
+   "k": "write",
+   "a": {
+    "keyWordList": "运单号/FBA/客户单号"
+   }
+  },
+  {
+   "t": "domestic_returned",
+   "d": "发起国内退件",
+   "k": "write",
+   "a": {
+    "wayBillNoList": "运单号",
+    "consumerNo": "客户单号/FBA",
+    "problemNo": "问题件号",
+    "consumerName": "客户名称",
+    "serviceType": "渠道",
+    "remarks": "退件原因"
+   }
+  },
+  {
+   "t": "check_domestic_returned",
+   "d": "查国内退件记录与进度",
+   "k": "text",
+   "a": {
+    "wayBillNoList": "运单号",
+    "consumerNo": "客户单号/FBA",
+    "problemNo": "问题件号",
+    "consumerName": "客户名称",
+    "serviceType": "渠道"
+   }
+  },
+  {
+   "t": "domestic_returned_terminate",
+   "d": "终止国内退件",
+   "k": "write",
+   "a": {
+    "wayBillNoList": "运单号",
+    "consumerNo": "客户单号/FBA",
+    "problemNo": "问题件号",
+    "consumerName": "客户名称",
+    "serviceType": "渠道",
+    "remarks": "终止原因"
+   }
+  }
+ ],
+ "cargobox": [
+  {
+   "t": "check_labels_remote",
+   "d": "查运单标识/是否偏远地址/财务流水",
+   "k": "text",
+   "a": {
+    "keyWordList": "运单号/FBA/客户单号"
+   }
+  },
+  {
+   "t": "check_cargo_box",
+   "d": "查运单装箱明细（几个箱、箱号）",
+   "k": "text",
+   "a": {
+    "keyWordList": "运单号/FBA/客户单号"
+   }
+  },
+  {
+   "t": "delete_pack_box",
+   "d": "删除货箱（少报箱场景）",
+   "k": "write",
+   "a": {
+    "wayBillList": "数组：每个运单含 boxQuantity 与 packBoxVoList（货箱的 wayBillId、id）"
+   }
+  },
+  {
+   "t": "add_label",
+   "d": "加「私人地址」标识",
+   "k": "write",
+   "a": {
+    "keyWordList": "运单号/FBA/客户单号"
+   }
+  },
+  {
+   "t": "remove_label",
+   "d": "去掉「私人地址」标识",
+   "k": "write",
+   "a": {
+    "keyWordList": "运单号/FBA/客户单号"
+   }
+  }
+ ],
+ "basicdeclare": [
+  {
+   "t": "check_basic_information",
+   "d": "查运单基础信息（收件人/电话/地址）",
+   "k": "text",
+   "a": {
+    "keyWordList": "运单号/FBA/客户单号"
+   }
+  },
+  {
+   "t": "check_addr_lib",
+   "d": "查地址库（按地址编码或邮编）",
+   "k": "text",
+   "a": {
+    "addrCode": "地址编码",
+    "postCode": "邮编"
+   }
+  },
+  {
+   "t": "check_declare_information",
+   "d": "查运单申报信息（品名/数量/申报价）",
+   "k": "text",
+   "a": {
+    "keyWordList": "运单号/FBA/客户单号"
+   }
+  },
+  {
+   "t": "change_basic_information",
+   "d": "改运单基础信息（收件人/电话/地址）",
+   "k": "write",
+   "a": {
+    "wayBillList": "数组：check_basic_information 的返回整份传回，改其中字段"
+   }
+  },
+  {
+   "t": "change_declare_information",
+   "d": "改运单申报信息",
+   "k": "write",
+   "a": {
+    "wayBillList": "数组：check_declare_information 的返回整份传回，改其中字段"
+   }
+  },
+  {
+   "t": "change_goods_image",
+   "d": "上传货物图片到 OSS",
+   "k": "write",
+   "a": {
+    "image_base64": "图片 base64"
+   }
+  }
+ ]
+}

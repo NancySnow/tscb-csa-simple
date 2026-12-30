@@ -1,0 +1,4 @@
+<!doctype html><meta charset=utf-8><title>5422 · 只读</title><style>body{font:15px system-ui;margin:3%;color:#182646}td,th{padding:8px;border:1px solid #dae2ef;min-width:95px;max-width:420px;overflow-wrap:anywhere}select{padding:8px}table{border-collapse:collapse}th{background:#eef4ff}</style><a href="/">首页</a><h2>5422 · 只读查询</h2><select id="view"><option>audit.agent_trace<option>audit.chat_messages_named<option>kb.searchable_cards</select> 最多显示 100 行<p id="msg"></p><table id="grid"></table><script>
+view.onchange=async()=>{grid.replaceChildren();const r=await fetch('/simple/pg?view='+view.value,{headers:{Authorization:'Bearer '+localStorage.getItem('ts-kb-manage-token-v1')}});msg.textContent=r.ok?'':'请先在首页登录管理员账号';if(!r.ok)return;const list=await r.json();for(const row of [Object.keys(list[0]||{}),...list.map(Object.values)]){const tr=grid.insertRow();for(const v of row)tr.insertCell().textContent=typeof v==='object'?JSON.stringify(v):v}}
+view.onchange()
+</script>

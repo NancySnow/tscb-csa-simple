@@ -1,0 +1,467 @@
+{
+    "$defs": {
+        "CustomsDeclaration": {
+            "additionalProperties": false,
+            "description": "",
+            "properties": {
+                "created_at": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "customer_name": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "customer_numbers": {
+                    "items": {
+                        "type": "string"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "customs_status": {
+                    "$ref": "#/$defs/CustomsStatus"
+                },
+                "internal_customs_no": {
+                    "pattern": "^.+$",
+                    "type": "string"
+                },
+                "operation_logs": {
+                    "items": {
+                        "$ref": "#/$defs/CustomsOperationLog"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "waybill_numbers": {
+                    "items": {
+                        "type": "string"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                }
+            },
+            "required": [
+                "internal_customs_no",
+                "customs_status"
+            ],
+            "title": "CustomsDeclaration",
+            "type": "object"
+        },
+        "CustomsOperationLog": {
+            "additionalProperties": false,
+            "description": "",
+            "properties": {
+                "action_name": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "module_name": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "occurred_at": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "user_name": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                }
+            },
+            "title": "CustomsOperationLog",
+            "type": "object"
+        },
+        "CustomsResponse": {
+            "additionalProperties": false,
+            "description": "\u62a5\u5173\u4ef6\u4fe1\u606f\u67e5\u8be2\u7684\u5185\u90e8\u6807\u51c6\u54cd\u5e94\u3002",
+            "properties": {
+                "declarations": {
+                    "items": {
+                        "$ref": "#/$defs/CustomsDeclaration"
+                    },
+                    "type": "array"
+                },
+                "page": {
+                    "$ref": "#/$defs/PageInfo"
+                },
+                "statistics": {
+                    "$ref": "#/$defs/CustomsStatistics"
+                }
+            },
+            "required": [
+                "statistics",
+                "declarations",
+                "page"
+            ],
+            "title": "CustomsResponse",
+            "type": "object"
+        },
+        "CustomsStatistics": {
+            "additionalProperties": false,
+            "description": "",
+            "properties": {
+                "error": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "status_counts": {
+                    "items": {
+                        "$ref": "#/$defs/StatusCount"
+                    },
+                    "type": "array"
+                },
+                "total": {
+                    "minimum": 0,
+                    "type": "integer"
+                }
+            },
+            "required": [
+                "total",
+                "status_counts"
+            ],
+            "title": "CustomsStatistics",
+            "type": "object"
+        },
+        "CustomsStatus": {
+            "description": "",
+            "enum": [
+                "PENDING",
+                "CUSTOMER_SUBMITTED_PLAN",
+                "PLAN_CONFIRMED",
+                "DOCUMENTS_PROVIDED",
+                "PRE_ENTRY_FORM_PROVIDED",
+                "PRE_ENTRY_CONFIRMED",
+                "SINGLE_WINDOW_DRAFT",
+                "DECLARATION_ARRANGING",
+                "CUSTOMS_RELEASED",
+                "FORM_RETURNED",
+                "ARCHIVE",
+                "CANCEL"
+            ],
+            "title": "CustomsStatus",
+            "type": "string"
+        },
+        "InsuranceFee": {
+            "additionalProperties": false,
+            "description": "",
+            "properties": {
+                "billing_unit": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "business_time": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "category_name": {
+                    "pattern": "^.*\u4fdd\u9669\u8d39.*$",
+                    "type": "string"
+                },
+                "currency_name": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "description": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "total_amount": {
+                    "type": "number"
+                },
+                "unit_price": {
+                    "type": [
+                        "number",
+                        "null"
+                    ]
+                }
+            },
+            "required": [
+                "category_name",
+                "total_amount"
+            ],
+            "title": "InsuranceFee",
+            "type": "object"
+        },
+        "InsuranceResponse": {
+            "additionalProperties": false,
+            "description": "\u4fdd\u9669\u8d39\u67e5\u8be2\u7684\u5185\u90e8\u6807\u51c6\u54cd\u5e94\u3002",
+            "properties": {
+                "shipments": {
+                    "items": {
+                        "$ref": "#/$defs/InsuranceShipment"
+                    },
+                    "type": "array"
+                }
+            },
+            "required": [
+                "shipments"
+            ],
+            "title": "InsuranceResponse",
+            "type": "object"
+        },
+        "InsuranceShipment": {
+            "additionalProperties": false,
+            "description": "",
+            "properties": {
+                "customer_name": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "fees": {
+                    "items": {
+                        "$ref": "#/$defs/InsuranceFee"
+                    },
+                    "type": "array"
+                },
+                "shipment_status": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "waybill_no": {
+                    "pattern": "^.+$",
+                    "type": "string"
+                }
+            },
+            "required": [
+                "waybill_no",
+                "fees"
+            ],
+            "title": "InsuranceShipment",
+            "type": "object"
+        },
+        "PageInfo": {
+            "additionalProperties": false,
+            "description": "",
+            "properties": {
+                "has_next": {
+                    "type": "boolean"
+                },
+                "has_previous": {
+                    "type": "boolean"
+                },
+                "page_number": {
+                    "minimum": 0,
+                    "type": "integer"
+                },
+                "page_size": {
+                    "minimum": 0,
+                    "type": "integer"
+                },
+                "paged": {
+                    "type": "boolean"
+                },
+                "total_count": {
+                    "minimum": 0,
+                    "type": "integer"
+                },
+                "total_pages": {
+                    "minimum": 0,
+                    "type": "integer"
+                }
+            },
+            "required": [
+                "page_number",
+                "page_size",
+                "total_count",
+                "total_pages",
+                "has_next",
+                "has_previous",
+                "paged"
+            ],
+            "title": "PageInfo",
+            "type": "object"
+        },
+        "StatusCount": {
+            "additionalProperties": false,
+            "description": "",
+            "properties": {
+                "code": {
+                    "type": "string"
+                },
+                "count": {
+                    "minimum": 0,
+                    "type": "integer"
+                },
+                "name": {
+                    "type": "string"
+                }
+            },
+            "required": [
+                "code",
+                "name",
+                "count"
+            ],
+            "title": "StatusCount",
+            "type": "object"
+        },
+        "TrackingEvent": {
+            "additionalProperties": false,
+            "description": "",
+            "properties": {
+                "created_at": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "created_by": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "description": {
+                    "pattern": "^.+$",
+                    "type": "string"
+                },
+                "occurred_at": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "remarks": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "transport_status": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "updated_at": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "updated_by": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                }
+            },
+            "required": [
+                "description"
+            ],
+            "title": "TrackingEvent",
+            "type": "object"
+        },
+        "TrackingResponse": {
+            "additionalProperties": false,
+            "description": "\u8fd0\u5355\u8f68\u8ff9\u67e5\u8be2\u7684\u5185\u90e8\u6807\u51c6\u54cd\u5e94\u3002",
+            "properties": {
+                "shipments": {
+                    "items": {
+                        "$ref": "#/$defs/TrackingShipment"
+                    },
+                    "type": "array"
+                }
+            },
+            "required": [
+                "shipments"
+            ],
+            "title": "TrackingResponse",
+            "type": "object"
+        },
+        "TrackingShipment": {
+            "additionalProperties": false,
+            "description": "",
+            "properties": {
+                "customer_name": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "events": {
+                    "items": {
+                        "$ref": "#/$defs/TrackingEvent"
+                    },
+                    "type": "array"
+                },
+                "shipment_status": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "waybill_no": {
+                    "pattern": "^.+$",
+                    "type": "string"
+                }
+            },
+            "required": [
+                "waybill_no",
+                "events"
+            ],
+            "title": "TrackingShipment",
+            "type": "object"
+        }
+    },
+    "$id": "https://tiansheng.example/schema/tms-read-model",
+    "$schema": "https://json-schema.org/draft/2019-09/schema",
+    "additionalProperties": true,
+    "description": "\u62a5\u5173\u4ef6\u4fe1\u606f\u67e5\u8be2\u7684\u5185\u90e8\u6807\u51c6\u54cd\u5e94\u3002",
+    "metamodel_version": "1.7.0",
+    "properties": {
+        "declarations": {
+            "items": {
+                "$ref": "#/$defs/CustomsDeclaration"
+            },
+            "type": "array"
+        },
+        "page": {
+            "$ref": "#/$defs/PageInfo"
+        },
+        "statistics": {
+            "$ref": "#/$defs/CustomsStatistics"
+        }
+    },
+    "required": [
+        "statistics",
+        "declarations",
+        "page"
+    ],
+    "title": "tms_read_model",
+    "type": "object",
+    "version": "0.1.0"
+}
+

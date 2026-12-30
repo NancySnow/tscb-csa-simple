@@ -1,0 +1,8 @@
+[Unit]
+Description=Independent 5422 daily backup
+After=docker.service
+[Service]
+Type=oneshot
+User=kefu
+ExecStart=/opt/tscb-csa-simple/v2/backup.sh
+Nice=15

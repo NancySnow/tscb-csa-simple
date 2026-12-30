@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f1e7">
+  <title>共享笔记｜天盛客服</title>
+  <!-- 共享笔记分两套资源：手机（≤760px 或手机横握）走 traditional-search-mobile.html，
+       本页只服务 PC。手机上要强制看 PC 版加 ?mobile=0。
+       跳转必须排在登录门禁之前：手机不该白屏等一次 PC 页的登录校验。 -->
+  <script>
+    (function () {
+      try {
+        var narrow = window.matchMedia("(max-width: 760px)").matches;
+        var phoneLandscape = navigator.maxTouchPoints > 0
+          && window.matchMedia("(orientation: landscape) and (max-height: 540px)").matches;
+        if (!narrow && !phoneLandscape) return;
+        if (/[?&]mobile=0(&|$)/.test(location.search)) return;
+        document.documentElement.setAttribute("data-phone-redirect", "1");
+        location.replace("./traditional-search-mobile.html");
+      } catch (error) { /* 老浏览器直接留在 PC 版 */ }
+    })();
+  </script>
+  <script>
+    // 只有真正留在 PC 版时才装登录门禁，跳转路径不再多跑一次 /api/manage/session
+    if (!document.documentElement.hasAttribute("data-phone-redirect")) {
+      document.write('<script src="/auth-guard.js?v=20261030-1"><\/script>');
+    }
+  </script>
+  <link rel="stylesheet" href="./account-bar.css?v=20261106-1">
+  <link rel="stylesheet" href="./traditional-search.css?v=20261105-20">
+</head>
+<body>
+  <div class="paper-noise" aria-hidden="true"></div>
+
+  <!-- 顶部：所有人只看到「权限说明」 -->
+  <header class="app-header">
+    <a class="brand" href="/" aria-label="返回客服工作台首页">
+      <span class="brand-mark">TS</span>
+      <span class="brand-text"><strong>共享笔记</strong><small>查找管理员整理的常用语、链接、渠道、地址和文件</small></span>
+    </a>
+    <div class="header-actions">
+      <div data-account-bar></div>
+      <button type="button" class="pill-btn pill-green" id="openPermissions">权限说明</button>
+      <!-- 人形按钮：点开走全站同一份账户菜单（改姓名 / 改账号 / 改密码 / 退出） -->
+      <button type="button" class="avatar-menu" data-avatar-menu aria-label="账户菜单" title="账户菜单">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="8.2" r="3.6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4.8 20.2c0-3.9 3.2-6.6 7.2-6.6s7.2 2.7 7.2 6.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+      <a class="pill-btn back-btn" href="/">返回</a>
+    </div>
+  </header>
+
+  <div class="app-body">
+    <!-- 左边 30%：导航 -->
+    <aside class="side-nav" aria-label="导航">
+      <button type="button" class="nav-item" data-view="all" aria-current="true">全部</button>
+      <button type="button" class="nav-item" data-view="mine">我发布的</button>
+      <button type="button" class="nav-item" data-view="disabled" id="navDisabled" hidden>已停用</button>
+      <button type="button" class="nav-item" data-view="types" id="navTypes" hidden>分类管理</button>
+      <button type="button" class="nav-item" data-view="stats" id="navStats" hidden>统计与操作记录</button>
+    </aside>
+
+    <!-- 右边 70% 里居中 60% -->
+    <main class="main-col">
+      <div class="stack">
+        <!-- 筛选行 ＋ 搜索图标 -->
+        <div class="filter-row" id="filterRow">
+          <button type="button" class="all-btn" id="allBtn" aria-haspopup="menu" aria-expanded="false">
+            <span id="allLabel">全部</span><span class="chev" aria-hidden="true">▾</span>
+          </button>
+          <button type="button" class="time-btn" id="timeBtn" aria-haspopup="true" aria-expanded="false" aria-label="按时间筛选"><span class="tb-text"></span></button>
+          <button type="button" class="mini-search" id="miniSearch">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M16.2 16.2 21 21" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+            <span>搜正文、分类、关键词</span>
+          </button>
+        </div>
+
+        <!-- 搜索态：拉长盖住筛选，右边只有一个「不搜了」 -->
+        <div class="search-row" id="searchRow" hidden>
+          <div class="search-field">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M16.2 16.2 21 21" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+            <input id="q" type="search" autocomplete="off" placeholder="搜正文、分类、关键词">
+          </div>
+          <button type="button" class="time-btn" id="timeBtnSearch" aria-haspopup="true" aria-expanded="false" aria-label="按时间筛选"><span class="tb-text"></span></button>
+          <button type="button" class="stop-btn" id="stopSearch">不搜了</button>
+        </div>
+
+        <!-- 分类下拉（轻蒙层 + 面板） -->
+        <div class="cat-mask" id="catMask" hidden></div>
+        <div class="cat-panel" id="catPanel" role="menu" hidden></div>
+        <!-- 时间筛选面板：两个入口（筛选行 / 搜索行）共用一份条件 -->
+        <div class="time-pop" id="timePop" role="dialog" aria-label="按时间筛选" hidden></div>
+
+        <!-- 输入框：点开后在框里长开三段 -->
+        <section class="composer" id="composer" hidden aria-label="记一条">
+          <textarea id="draft" rows="1" placeholder="想到什么就写下来…"></textarea>
+          <div class="kw-row" id="kwRow" hidden></div>
+          <div class="tool-row">
+            <button type="button" class="tool-btn" id="attachBtn" data-tip="上传附件" aria-label="上传附件">＋</button>
+            <button type="button" class="tool-btn tool-hash" id="hashBtn" data-tip="修改分类" aria-label="修改分类">#</button>
+            <span class="tool-status" id="composerHint"></span>
+            <button type="button" class="send-btn" id="sendBtn" data-tip="发布" aria-label="发布">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.5 3.2 2.9 10.4l6.4 2.4 2.4 6.4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M21.5 3.2 9.3 12.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            </button>
+          </div>
+          <!-- # 的分类下拉就挂在这里（贴着 # 图标） -->
+          <div class="hash-panel" id="hashPanel" hidden role="menu" aria-label="选择分类">
+            <p class="hash-tip" id="hashTip">接着打字就筛；没有的直接新建</p>
+            <div class="hash-list" id="hashList"></div>
+            <p class="hash-foot" id="hashFoot" hidden></p>
+          </div>
+          <input type="file" id="fileInput" multiple hidden>
+        </section>
+
+        <!-- 未点开时的满宽输入框 -->
+        <button type="button" class="composer-collapsed" id="composerCollapsed" hidden>记一条…</button>
+
+        <!-- 分类 tab 行（搜索时带计数） -->
+        <div class="tab-row" id="tabRow" hidden></div>
+
+        <p class="feed-meta" id="feedMeta" role="status"></p>
+        <section class="feed" id="feed" aria-label="笔记列表"></section>
+        <button type="button" class="load-more" id="loadMore" hidden>继续下滑加载更多</button>
+
+        <!-- 已停用 -->
+        <section class="panel" id="panelDisabled" hidden></section>
+        <!-- 分类管理 -->
+        <section class="panel" id="panelTypes" hidden></section>
+        <!-- 统计与操作记录 -->
+        <section class="panel" id="panelStats" hidden></section>
+      </div>
+    </main>
+  </div>
+
+  <dialog class="sheet" id="disableDialog" aria-labelledby="disableTitle">
+    <form method="dialog" id="disableForm">
+      <h2 id="disableTitle">确认停用这条笔记？</h2>
+      <p>停用后它直接离开时间流，只能在「已停用」里看到。</p>
+      <input type="hidden" id="disableId">
+      <div class="sheet-actions"><button type="button" class="pill-btn" data-close-dialog>取消</button><button type="submit" class="pill-btn pill-coral">停用</button></div>
+    </form>
+  </dialog>
+
+  <dialog class="sheet" id="confirmDialog" aria-labelledby="confirmTitle">
+    <form method="dialog" id="confirmForm">
+      <h2 id="confirmTitle">确认</h2>
+      <p id="confirmText"></p>
+      <div class="sheet-actions"><button type="button" class="pill-btn" data-close-dialog>取消</button><button type="submit" class="pill-btn pill-coral">确定</button></div>
+    </form>
+  </dialog>
+
+  <dialog class="sheet" id="askDialog" aria-labelledby="askTitle">
+    <form method="dialog" id="askForm">
+      <h2 id="askTitle">改名</h2>
+      <label class="field-label"><span id="askLabel">新的名称</span><input id="askInput" maxlength="20" required autocomplete="off"></label>
+      <div class="sheet-actions"><button type="button" class="pill-btn" data-close-dialog>取消</button><button type="submit" class="pill-btn pill-green">确定</button></div>
+    </form>
+  </dialog>
+
+  <dialog class="sheet sheet-wide" id="permissionsDialog" aria-labelledby="permissionsTitle">
+    <section>
+      <header class="sheet-head"><div><h2 id="permissionsTitle">角色权限说明</h2><p>所有登录用户都可查看。</p></div><button type="button" class="icon-btn" data-close-dialog aria-label="关闭">×</button></header>
+      <div class="permissions-table-wrap">
+        <table class="permissions-table">
+          <colgroup><col style="width:38%"><col style="width:18%"><col style="width:22%"><col style="width:22%"></colgroup>
+          <thead><tr><th scope="col">功能权限</th><th scope="col">普通用户</th><th scope="col">知识管理员</th><th scope="col">系统管理员</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">搜索、查看、复制及下载</th><td>可以</td><td>可以</td><td>可以</td></tr>
+            <tr><th scope="row">查看已停用内容</th><td>—</td><td>可以</td><td>可以</td></tr>
+            <tr><th scope="row">发布笔记和上传附件</th><td>—</td><td>可以</td><td>可以</td></tr>
+            <tr><th scope="row">编辑所有人的笔记</th><td>—</td><td>可以</td><td>可以</td></tr>
+            <tr><th scope="row">停用、恢复笔记（含他人）</th><td>—</td><td>可以</td><td>可以</td></tr>
+            <tr><th scope="row">添加分类</th><td>—</td><td>可以</td><td>可以</td></tr>
+            <tr><th scope="row">分类改名、停用和迁移</th><td>—</td><td>可以</td><td>可以</td></tr>
+            <tr><th scope="row">查看使用统计和操作记录</th><td>—</td><td>—</td><td>可以</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="permissions-note">知识管理员和系统管理员可以编辑、停用、恢复任何人的笔记（含标题、正文和分类）。分类是全库共享结构，改名、停用和迁移对所有人生效，这类操作都会记入操作记录（仅系统管理员可查）。</p>
+    </section>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" hidden></div>
+  <script src="./account-bar.js?v=20261106-1"></script>
+  <script src="./traditional-search.js?v=20261105-31"></script>
+</body>
+</html>

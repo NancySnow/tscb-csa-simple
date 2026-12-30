@@ -5,7 +5,7 @@ Wants=docker.service
 [Service]
 User=kefu
 WorkingDirectory=/opt/tscb-csa-simple
-ExecStart=/usr/bin/node --env-file=.env service.mjs
+ExecStart=/usr/bin/node --env-file=.env v2/service.mjs
 Restart=on-failure
 RestartSec=4
 NoNewPrivileges=true
